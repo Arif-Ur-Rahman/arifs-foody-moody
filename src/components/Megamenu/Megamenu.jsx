@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./Megamenu.css";
 import { Link } from "react-router-dom";
 import pizzaImage from "../../assets/biryani.png";
 import Kacchibiriany from "../../assets/biryani.png";
@@ -67,29 +66,29 @@ const Megamenu = () => {
   ];
 
   return (
-    <div className="megamenu">
-      <div className="row">
-        <div className="main_category">
+    <div className="absolute left-1/2 top-full z-[3] mt-[3px] w-[80vw] -translate-x-[40%] rounded-[10px] bg-[#e7ecf1] p-0 transition-all duration-1000 ease-in-out after:absolute after:left-[38%] after:top-0 after:z-[-2] after:h-[16px] after:w-[31px] after:[transform:translateY(0)_rotate(134deg)] after:bg-[#e7ecf1] after:shadow-[-3px_-3px_5px_rgba(82,95,127,0.04)] after:content-['']">
+      <div className="grid grid-cols-[1fr_2fr]">
+        <div className="m-4">
           {menuItems.map((item, index) => (
             <div
-              className="mega-menu-item"
+              className="mx-2 my-2 rounded-[5px] px-2 py-[0.3rem] text-left text-black hover:bg-[#eff3f9]"
               id={`item-active-${index}`}
               onMouseEnter={() => setHovering(index)}
             >
-              <Link className="link-main-category" to={`/${item.link}`}>
+              <Link className="flex items-center gap-[5px]" to={`/${item.link}`}>
                 <div>
-                  <img className="flag-icon" src={item.icon} alt={item.title} />
+                  <img className="mr-[5px] h-[42px] w-[50px] p-[5px]" src={item.icon} alt={item.title} />
                 </div>
                 <div>
-                  <h4>{item.name}</h4>
-                  <p>{item.description}</p>
+                  <h4 className="text-[0.9rem] font-bold">{item.name}</h4>
+                  <p className="text-[0.7rem] font-normal">{item.description}</p>
                 </div>
               </Link>
             </div>
           ))}
         </div>
         {hovering === 0 ? (
-          <div className="mega-sub-main-menu">
+          <div className="m-2 flex rounded-[5px] bg-[#eff3f9]">
             <div>
               <SubMegaCategory
                 img={Kacchibiriany}
@@ -141,7 +140,7 @@ const Megamenu = () => {
             </div>
           </div>
         ) : hovering === 1 ? (
-          <div className="mega-sub-main-menu">
+          <div className="m-2 flex rounded-[5px] bg-[#eff3f9]">
             <div>
               <SubMegaCategory
                 img={C_Biriyani}
@@ -198,7 +197,7 @@ const Megamenu = () => {
             </div>
           </div>
         ) : hovering === 2 ? (
-          <div className="mega-sub-main-menu">
+          <div className="m-2 flex rounded-[5px] bg-[#eff3f9]">
             <div>
               <SubMegaCategory
                 img={pizzaImage}
@@ -240,7 +239,7 @@ const Megamenu = () => {
             </div>
           </div>
         ) : hovering === 3 ? (
-          <div className="mega-sub-main-menu">
+          <div className="m-2 flex rounded-[5px] bg-[#eff3f9]">
             <div>
               <SubMegaCategory
                 img={pizzaImage}
@@ -292,7 +291,7 @@ const Megamenu = () => {
             </div>
           </div>
         ) : hovering === 4 ? (
-          <div className="mega-sub-main-menu">
+          <div className="m-2 flex rounded-[5px] bg-[#eff3f9]">
             <div>
               <SubMegaCategory
                 img={pizzaImage}
@@ -359,7 +358,7 @@ const Megamenu = () => {
             </div>
           </div>
         ) : hovering === 4 ? (
-          <div className="mega-sub-main-menu">
+          <div className="m-2 flex rounded-[5px] bg-[#eff3f9]">
             <div>
               <SubMegaCategory
                 img={pizzaImage}
@@ -426,7 +425,7 @@ const Megamenu = () => {
             </div>
           </div>
         ) : (
-          <div className="mega-sub-main-menu">
+          <div className="m-2 flex rounded-[5px] bg-[#eff3f9]">
             <div>
               <SubMegaCategory
                 img={pizzaImage}

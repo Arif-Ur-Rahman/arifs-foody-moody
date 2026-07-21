@@ -1,14 +1,13 @@
 import React from "react";
-import "./Megamenu.css";
 const SubMegaCategory = ({ img, title, subTitle }) => {
   return (
-    <div className="sub-items">
-      <div className="sub-item-img">
-        <img src={img} alt="" />
+    <div className="flex items-center gap-[5px] p-[0.2rem]">
+      <div className="h-[50px] w-[50px] p-2">
+        <img src={img} alt="" className="w-full" />
       </div>
-      <div className="sub-items-title">
-        <h6>{title}</h6>
-        <p>{subTitle}</p>
+      <div className="p-[0.2rem]">
+        <h6 className="!font-bold text-sm !text-black">{title}</h6>
+        <p className="text-sm leading-[15px] font-normal">{subTitle}</p>
       </div>
     </div>
   );

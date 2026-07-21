@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./Gift.css";
 import Banner from "../../../assets/Food_Image/special_day_Gift.jpg";
 import Navbar from "../../Navbar/Navbar";
 import Footer from "../../../container/Footer/Footer";
@@ -28,13 +27,13 @@ function Gift() {
 
   return (
     <>
-      <div className="gift-container">
+      <div className="mx-auto rounded-lg border border-[#ccc] bg-white shadow-[0px_4px_8px_rgba(0,0,0,0.1)]">
         <Navbar />
-        <div className="hero-banner">
-          <img src={Banner} alt="Special Day Banner" />
+        <div className="mb-5">
+          <img src={Banner} alt="Special Day Banner" className="w-full" />
         </div>
-        <h1 className="gift-header">Special Day Gift</h1>
-        <p className="gift-description">
+        <h1 className="mb-2.5 text-center text-[28px] text-[#333]">Special Day Gift</h1>
+        <p className="mb-5 text-center text-base text-[#666]">
           Select a special date in a year to receive your auto gift!
         </p>
         <form className="gift-form" onSubmit={handleSubmit}>

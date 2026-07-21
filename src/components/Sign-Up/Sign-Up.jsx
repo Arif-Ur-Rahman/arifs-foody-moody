@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./Sign-Up.css";
 import ReCAPTCHA from "react-google-recaptcha";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -31,7 +30,7 @@ function SignUp() {
     }
 
     try {
-      const res = await axios.post(
+      await axios.post(
         `${process.env.REACT_APP_SERVER_API_URL}/api/auth/register/`,
         formData
       );
@@ -54,17 +53,24 @@ function SignUp() {
   };
 
   return (
-    <div className="login-container">
+    <div className="relative flex h-screen items-center justify-center bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e]">
       <ToastContainer />
-      <div className="background-design">
-        <div className="login-form">
-          <h2>Create Account</h2>
+      <div className="absolute h-full w-full overflow-auto">
+        <div
+          className="mx-auto w-[350px] rounded-[10px] bg-cover bg-center bg-no-repeat p-5 text-white shadow-[5px_20px_50px_#000]"
+          style={{
+            backgroundImage:
+              "url(\"https://doc-08-2c-docs.googleusercontent.com/docs/securesc/68c90smiglihng9534mvqmq1946dmis5/fo0picsp1nhiucmc0l25s29respgpr4j/1631524275000/03522360960922298374/03522360960922298374/1Sx0jhdpEpnNIydS4rnN4kHSJtU1EyWka?e=view&authuser=0&nonce=gcrocepgbb17m&user=03522360960922298374&hash=tfhgbs86ka6divo3llbvp93mg4csvb38\")",
+          }}
+        >
+          <h2 className="mb-5 text-center text-[40px]">Create Account</h2>
           <form onSubmit={handleSubmit(onSubmit)} method="post">
-            <div className="form-group">
+            <div className="mb-5">
               <input
                 type="text"
                 id="username"
                 placeholder="UserName"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 {...register("username", {
                   required: "UserName is required",
                   pattern: {
@@ -75,25 +81,27 @@ function SignUp() {
                 })}
               />
               {errors.username && (
-                <span className="text-danger">{errors.username.message}</span>
+                <span className="text-[red]">{errors.username.message}</span>
               )}
             </div>
-            <div className="form-group">
+            <div className="mb-5">
               <input
                 type="text"
                 id="name"
                 placeholder="Name"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 {...register("name", { required: "Name is required" })}
               />
               {errors.name && (
-                <span className="text-danger">{errors.name.message}</span>
+                <span className="text-[red]">{errors.name.message}</span>
               )}
             </div>
-            <div className="form-group">
+            <div className="mb-5">
               <input
                 type="email"
                 id="email"
                 placeholder="Email"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 {...register("email", {
                   required: "Email is required",
                   pattern: {
@@ -103,12 +111,12 @@ function SignUp() {
                 })}
               />
               {errors.email && (
-                <span className="text-danger">{errors.email.message}</span>
+                <span className="text-[red]">{errors.email.message}</span>
               )}
             </div>
-            <div className="input-with-icon-div form-group">
+            <div className="mb-5">
               <input
-                className="custom-input"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 type="password"
                 id="password"
                 placeholder="Password"
@@ -125,53 +133,57 @@ function SignUp() {
                 })}
               />
               {errors.password && (
-                <span className="text-danger">{errors.password.message}</span>
+                <span className="text-[red]">{errors.password.message}</span>
               )}
             </div>
-            <div className="input-with-icon-div form-group">
+            <div className="mb-5">
               <input
                 type="password"
                 id="confirm_password"
                 placeholder="Confirm Password"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 {...register("confirm_password", {
                   required: "Confirm password is required",
                   validate: validatePassword,
                 })}
               />
               {errors.confirm_password && (
-                <span className="text-danger">
+                <span className="text-[red]">
                   {errors.confirm_password.message}
                 </span>
               )}
             </div>
-            <div className="form-group">
+            <div className="mb-5">
               <input
                 type="text"
                 id="phone"
                 placeholder="Phone"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 {...register("phone", { required: "Phone number is required" })}
               />
               {errors.phone && (
-                <span className="text-danger">{errors.phone.message}</span>
+                <span className="text-[red]">{errors.phone.message}</span>
               )}
             </div>
-            <div className="form-group">
+            <div className="mb-5">
               <input
                 type="text"
                 id="address"
                 placeholder="Address"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 {...register("address", { required: "Address is required" })}
               />
               {errors.address && (
-                <span className="text-danger">{errors.address.message}</span>
+                <span className="text-[red]">{errors.address.message}</span>
               )}
             </div>
-            <div className="form-group">
+            <div className="mb-5">
               <input
                 type="file"
                 name="photo"
                 id="photo"
                 accept="image/*"
+                className="h-10 w-full rounded-[5px] border-none bg-[#e0dede] p-[5px] text-black outline-none"
                 {...register("photo")}
               />
             </div>
@@ -180,7 +192,10 @@ function SignUp() {
               sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
               onChange={handleCaptchaChange}
             />
-            <button type="submit" className="login-btn">
+            <button
+              type="submit"
+              className="mx-auto mb-2.5 mt-[30px] block h-10 w-4/5 cursor-pointer rounded-[5px] border-none bg-[#53358c] text-base font-bold text-white outline-none transition-colors duration-200 ease-in hover:bg-[#733ade]"
+            >
               Sign Up
             </button>
           </form>
@@ -188,7 +203,7 @@ function SignUp() {
           <h5>
             Click To{" "}
             <span>
-              <Link to="/login" className="login-link-color">
+              <Link to="/login" className="text-[rgb(3,249,3)]">
                 Login
               </Link>
             </span>

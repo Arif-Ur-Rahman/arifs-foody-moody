@@ -2,10 +2,6 @@ import React, { useRef, useState } from 'react';
 import { BsFillPlayFill, BsPauseFill } from "react-icons/bs"
 import { meal } from '../../constants';
 
-import './Intro.css';
-
-
-
 const Intro = () => {
 
   const [playVideo, setPlayVideo] = useState(false);
@@ -22,8 +18,9 @@ const Intro = () => {
   }
 
   return(
-  <div className= "app__video">
+  <div className= "relative h-screen">
     <video
+      className="h-full w-full object-cover"
       src= {meal}
       ref = {vidRef}
       type= "video/mp4"
@@ -31,9 +28,9 @@ const Intro = () => {
       controls = {false}
       muted
     />
-    
-      <div className="app__video-overlay flex__center">
-        <div className="app__video-overlay_circle flex__center"
+
+      <div className="flex__center absolute inset-0 bg-[rgba(0,0,0,0.65)]">
+        <div className="flex__center h-[100px] w-[100px] cursor-pointer rounded-full border border-golden"
         onClick={handleVideo}
         >
           {playVideo? <BsPauseFill color="#fff" fontSize={30}/> : <BsFillPlayFill color="#fff" fontSize={30}/> }
