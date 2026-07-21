@@ -1,6 +1,6 @@
 import images from './images';
 
-export const wines = [
+const wines = [
   {
     title: 'Chapel Hill Shiraz',
     price: '$56',
@@ -28,7 +28,7 @@ export const wines = [
   },
 ];
 
-export const cocktails = [
+const cocktails = [
   {
     title: 'Aperol Sprtiz',
     price: '$20',
@@ -56,7 +56,7 @@ export const cocktails = [
   },
 ];
 
-export const awards = [
+const awards = [
   {
     imgUrl: images.award02,
     title: 'Bib Gourmond',
@@ -79,15 +79,10 @@ export const awards = [
   },
 ];
 
-// Named exports
-export const wineData = wines;
-export const cocktailData = cocktails;
-export const awardData = awards;
-
 const data = {
-  wines: wineData,
-  cocktails: cocktailData,
-  awards: awardData,
+  wines,
+  cocktails,
+  awards,
 };
 
 export default data;

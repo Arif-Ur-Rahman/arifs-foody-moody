@@ -46,7 +46,7 @@ const Hero = () => {
               data-aos-once="true"
               className="flex flex-col justify-center gap-4 pt-12 sm:pt-0 text-center sm:text-left order-2 sm:order-1"
             >
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold">
+              <h1 className="text-3xl sm:text-5xl lg:text-7xl font-bold">
                 Take Our {" "}
                 <span class="bg-clip-text text-transparent bg-gradient-to-b from-primary to-secondary">
                   Chef & Services 

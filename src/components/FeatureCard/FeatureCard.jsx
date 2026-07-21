@@ -81,10 +81,11 @@ const FeatureCard = () => {
     },
   ];
   return (
-    <main className="flex h-screen w-full flex-col justify-center bg-black max-[768px]:h-auto max-[768px]:overflow-hidden max-[768px]:p-4">
-      <section className="grid grid-cols-3 items-center gap-8 p-4 max-[768px]:grid-cols-1 max-[500px]:grid-cols-1">
+    <main className="flex h-auto w-full flex-col justify-center bg-black p-4 lg:h-screen">
+      <section className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 p-4 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => (
           <FlipCard
+            key={video.insideLink + video.OutSideTitle}
             OutSideTitle={video.OutSideTitle}
             OutSidePrice={video.OutSidePrice}
             video={video.Video}

@@ -27,19 +27,19 @@ const Hero = () => {
     <div className="bg-dark">
       <div className="container-fluid ">
         <div className="row">
-          <div className="flex h-auto w-full flex-row items-center justify-center overflow-hidden bg-[#050303] pb-40 pt-8 leading-normal [font-family:Inter,sans-serif] min-[1440px]:pt-56 max-[1024px]:pt-36 max-[768px]:h-auto max-[768px]:flex-col max-[768px]:py-30 max-[430px]:!h-auto max-[430px]:py-22">
-            <div className="flex-[50%]">
+          <div className="flex h-auto w-full flex-col items-center justify-center overflow-hidden bg-[#050303] px-4 py-12 leading-normal [font-family:Inter,sans-serif] md:flex-row md:px-8 md:pb-40 md:pt-24 min-[1440px]:pt-56">
+            <div className="w-full md:flex-[50%]">
               <div className="text-center">
-                <h1 className="fw-bold text-light mx-auto h-[300px] text-[2.5rem] max-[768px]:h-auto max-[768px]:text-[2rem]" data-aos="fade-right">
+                <h1 className="mx-auto text-[1.75rem] font-bold text-light sm:text-[2.5rem] md:h-[300px]" data-aos="fade-right">
                   Our Features
                   <br />
-                  <span style={{ opacity, transition: "opacity 0.5s ease" }} className="pt-4 text-[3rem] text-[#f97e8f]">
+                  <span style={{ opacity, transition: "opacity 0.5s ease" }} className="pt-4 text-[2rem] text-[#f97e8f] sm:text-[3rem]">
                     {texts[index]}
                   </span>{" "}
                 </h1>
               </div>
               <hr />
-              <div className="text-primary fw-medium mx-auto text-center">
+              <div className="mx-auto text-center">
                 <Link
                   to="/feature"
                   className="inline-block w-auto cursor-pointer rounded-[5px] border-2 border-[#1b1c1b] bg-[#202320] px-5 py-2.5 text-center text-base font-bold uppercase text-white transition-colors duration-300 hover:border-[#5e0404] hover:bg-[#981905]"
@@ -57,7 +57,7 @@ const Hero = () => {
                 <p></p>
               </div>
             </div>
-            <div className="flex flex-[50%] max-[768px]:pt-12 max-[430px]:ml-[-20px]" data-aos="fade-left">
+            <div className="flex w-full justify-center pt-12 md:flex-[50%] md:pt-0" data-aos="fade-left">
               <HeroSlider />
             </div>
           </div>

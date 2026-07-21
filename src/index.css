@@ -1,3 +1,48 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    /* Stop iOS Safari inflating text in landscape. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Nothing on the page may force a sideways scroll on small screens. */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* In-page anchors (#about, #menu, #contact) glide instead of jumping. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Drives the highlight sweep on `.btn__foody`. It is referenced from a
+     pseudo-element inside the Tailwind plugin, and Tailwind only emits
+     `theme.keyframes` for keyframes an `animate-*` utility actually uses,
+     so this one is declared by hand. */
+  @keyframes sheen {
+    0% {
+      left: -130%;
+    }
+    100% {
+      left: 140%;
+    }
+  }
+
+  /* One switch for everyone who asked their OS for less motion: entrance
+     animations resolve instantly to their end state and looping ambient
+     ones stop. `motion-safe:` guards handle this too — this is the net for
+     anything that slips past. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

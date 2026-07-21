@@ -64,12 +64,12 @@ const Subscriptions = () => {
     <>
       <Navbar />
 
-      <div className="bg-[#333333] p-5">
-        <h1 className="text-[34px] text-white">We Have 3 Subscription systems</h1>
+      <div className="bg-[#333333] p-4 sm:p-5">
+        <h1 className="text-center text-[24px] text-white sm:text-[34px]">We Have 3 Subscription systems</h1>
 
         <section className="text-white">
-          <div className="mx-auto mb-[30px] flex w-full flex-wrap justify-center">
-            <div className="relative mb-5 mr-10 mt-5 flex flex-[0_1_330px] flex-col items-stretch rounded-[10px] border border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.08)] text-center text-white transition-[border-color,background] duration-300 hover:border-[rgba(255,255,255,1)] hover:bg-[rgba(255,255,255,0.18)] max-[767px]:!mr-0">
+          <div className="mx-auto mb-[30px] flex w-full flex-wrap justify-center gap-x-10">
+            <div className="relative mb-5 mt-5 flex w-full max-w-[330px] flex-[0_1_330px] flex-col items-stretch rounded-[10px] border border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.08)] text-center text-white transition-[border-color,background] duration-300 hover:border-[rgba(255,255,255,1)] hover:bg-[rgba(255,255,255,0.18)]">
               <h3 className="relative my-2 p-6 text-[28px] font-normal after:absolute after:bottom-0 after:left-[35%] after:h-[2px] after:w-[30%] after:bg-[red] after:content-['']">Basic</h3>
               <div className="relative pt-[18px] text-5xl font-normal">
                 <span className="align-super text-[26px]">$</span>9.90
@@ -88,7 +88,7 @@ const Subscriptions = () => {
               </button>
             </div>
 
-            <div className="relative mb-5 mr-10 mt-5 flex flex-[0_1_330px] flex-col items-stretch rounded-[10px] border border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.08)] text-center text-white transition-[border-color,background] duration-300 hover:border-[rgba(255,255,255,1)] hover:bg-[rgba(255,255,255,0.18)] max-[767px]:!mr-0">
+            <div className="relative mb-5 mt-5 flex w-full max-w-[330px] flex-[0_1_330px] flex-col items-stretch rounded-[10px] border border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.08)] text-center text-white transition-[border-color,background] duration-300 hover:border-[rgba(255,255,255,1)] hover:bg-[rgba(255,255,255,0.18)]">
               <h3 className="relative my-2 p-6 text-[28px] font-normal after:absolute after:bottom-0 after:left-[35%] after:h-[2px] after:w-[30%] after:bg-[red] after:content-['']">Standard</h3>
               <div className="relative pt-[18px] text-5xl font-normal">
                 <span className="align-super text-[26px]">$</span>29.90
@@ -109,7 +109,7 @@ const Subscriptions = () => {
               </button>
             </div>
 
-            <div className="relative mb-5 mr-10 mt-5 flex flex-[0_1_330px] flex-col items-stretch rounded-[10px] border border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.08)] text-center text-white transition-[border-color,background] duration-300 hover:border-[rgba(255,255,255,1)] hover:bg-[rgba(255,255,255,0.18)] max-[767px]:!mr-0">
+            <div className="relative mb-5 mt-5 flex w-full max-w-[330px] flex-[0_1_330px] flex-col items-stretch rounded-[10px] border border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.08)] text-center text-white transition-[border-color,background] duration-300 hover:border-[rgba(255,255,255,1)] hover:bg-[rgba(255,255,255,0.18)]">
               <h3 className="relative my-2 p-6 text-[28px] font-normal after:absolute after:bottom-0 after:left-[35%] after:h-[2px] after:w-[30%] after:bg-[red] after:content-['']">Premium</h3>
               <div className="relative pt-[18px] text-5xl font-normal">
                 <span className="align-super text-[26px]">$</span>59.90
@@ -186,10 +186,14 @@ const Subscriptions = () => {
                 className="mb-2.5 w-full rounded-[5px] border border-[#ccc] p-2 leading-[0.5]"
               />
 
-              <ReCAPTCHA
-                sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
-                onChange={handleRecaptchaChange}
-              />
+              <div className="mb-2.5 h-[78px] overflow-hidden">
+                <div className="origin-top-left scale-[0.78] sm:scale-100">
+                  <ReCAPTCHA
+                    sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
+                    onChange={handleRecaptchaChange}
+                  />
+                </div>
+              </div>
               <button
                 type="submit"
                 className="w-full cursor-pointer rounded-[5px] border-none bg-[#f15f2a] px-5 py-[5px] text-base font-bold text-white transition-colors duration-300 hover:bg-[#f04c10]"

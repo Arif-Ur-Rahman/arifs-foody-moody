@@ -41,12 +41,14 @@ function Cart() {
   return (
     <>
       <Navbar />
-      <div className="mx-auto p-5 max-[768px]:p-2.5">
-        <h2 className="mb-5 text-[#333]">Shopping Cart</h2>
+      <div className="mx-auto max-w-[1200px] p-4 sm:p-5">
+        <h2 className="mb-5 text-xl text-[#333] sm:text-2xl">Shopping Cart</h2>
         {cart.length === 0 ? (
           <p className="mx-auto my-5 text-lg text-[#999]">Sorry, You Didn't Add Any Food To Cart</p>
         ) : (
-          <div className="overflow-hidden rounded-[5px] border border-[#ddd]">
+          <>
+          {/* Below `md` the table is replaced by the stacked card list further down. */}
+          <div className="hidden overflow-hidden rounded-[5px] border border-[#ddd] md:block">
             <table className="w-full">
               <thead>
                 <tr>
@@ -109,29 +111,66 @@ function Cart() {
               </tbody>
             </table>
           </div>
+
+          <div className="flex flex-col gap-4 md:hidden">
+            {cart.map((item, index) => (
+              <div key={index} className="flex gap-3 rounded-[5px] border border-[#ddd] p-3">
+                <img src={item.image} alt="Foods" className="h-20 w-20 shrink-0 rounded-[5px] object-cover" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-bold text-[#333]">{item.title}</p>
+                    <FaTrash
+                      className="mt-1 shrink-0 cursor-pointer text-[red]"
+                      onClick={() => handleDeleteItem(item.id)}
+                    />
+                  </div>
+                  <p className="text-sm text-[#666]">
+                    ${item.newPrice ? item.newPrice.toFixed(2) : "N/A"} each
+                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <div className="flex items-center">
+                      <FaChevronLeft
+                        className="cursor-pointer rounded-[3px] border border-black p-px"
+                        onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                      />
+                      <input
+                        type="number"
+                        value={item.quantity || 1}
+                        min={1}
+                        onChange={(e) =>
+                          handleQuantityChange(item.id, parseInt(e.target.value))
+                        }
+                        className="mx-2 w-[50px] rounded-[3px] border border-[#ddd] p-1 text-center"
+                      />
+                      <FaChevronRight
+                        className="cursor-pointer rounded-[3px] border border-black p-px"
+                        onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                      />
+                    </div>
+                    <span className="font-bold">
+                      ${item.newPrice && item.quantity
+                        ? (item.newPrice * item.quantity).toFixed(2)
+                        : item.newPrice}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          </>
         )}
 
         {/* Order Total Table */}
-        <div className="order-total">
-          <h3>Order Total</h3>
-          <table>
-            <tbody>
-              <tr>
-                <td>Total:</td>
-                <td>${calculateTotalPrice()}</td>
-              </tr>
-            </tbody>
-          </table>
-          {/* <Link to="/payment" className="proceed-to-pay">
-            Proceed to Pay
-          </Link> */}
+        <div className="mt-6 flex items-center justify-between rounded-[5px] bg-[#f2f2f2] px-4 py-3 sm:justify-end sm:gap-6">
+          <h3 className="text-lg font-bold text-[#333]">Order Total</h3>
+          <span className="text-lg font-bold text-[#333]">${calculateTotalPrice()}</span>
         </div>
         {/* Order More Button */}
-        <div className="mr-[50px] text-right">
-        <Link to="/payment" className="mt-[5px] inline-block rounded-[5px] bg-[#4caf50] px-5 py-2.5 text-white no-underline">
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:justify-end">
+          <Link to="/payment" className="rounded-[5px] bg-[#4caf50] px-5 py-2.5 text-center text-white no-underline">
             Proceed to Pay
           </Link>
-          <Link to="/menu" className="m-2.5 rounded-[5px] bg-[#f44336] px-5 py-2.5 text-white no-underline">
+          <Link to="/menu" className="rounded-[5px] bg-[#f44336] px-5 py-2.5 text-center text-white no-underline">
             Order More
           </Link>
         </div>

@@ -64,17 +64,28 @@ const HeroSlider = () => {
     };
   }, [changeStack1Image, changeStack2Image, changeStack3Image]);
 
+  // Each polaroid is sized from the viewport so the three-card cluster always
+  // fits its half of the hero, instead of being pulled back with negative margins.
+  const card =
+    // Stacked layout below `md` gives the cluster the full width; from `md` up
+    // it shares the hero with the copy, so each card takes half as much.
+    "relative aspect-[3/4] w-[28vw] max-w-[260px] shrink-0 overflow-hidden shadow-[2px_3px_6px_1px_rgba(0,0,0,0.2),inset_1px_4px_10px_10px_rgba(0,0,0,0.19)] md:w-[13vw] lg:max-w-[300px]";
+  const frame =
+    "relative h-full w-full cursor-pointer bg-white p-[5%] before:absolute before:left-0 before:top-0 before:z-[-1] before:h-full before:w-full before:origin-center before:border-4 before:border-solid before:border-current before:bg-white before:content-[''] after:absolute after:left-0 after:top-0 after:z-[-1] after:h-full after:w-full after:origin-center after:border-4 after:border-solid after:border-current after:bg-white after:content-['']";
+  const photo =
+    "relative h-full w-full bg-[#eee] transition-opacity duration-1000 ease-in-out";
+
   return (
-    <div className="flex h-full items-center justify-center max-[768px]:ml-[-6rem] max-[430px]:mx-auto">
+    <div className="flex h-full w-full items-center justify-center gap-2 sm:gap-4">
       {/* Stack 1 */}
-      <div className="relative h-[400px] w-[300px] overflow-hidden shadow-[2px_3px_6px_1px_rgba(0,0,0,0.2),inset_1px_4px_10px_10px_rgba(0,0,0,0.19)] max-[1024px]:!h-[350px] max-[1024px]:!w-[250px] max-[768px]:!h-[400px] max-[768px]:!w-[40vw] max-[430px]:!h-auto -right-[10%] -top-[6%] [transform:rotate(352deg)] max-[430px]:!top-0">
-        <div className="relative aspect-[3/2] h-full w-full cursor-pointer bg-white p-[5%] before:absolute before:left-0 before:top-0 before:z-[-1] before:h-full before:w-full before:origin-center before:border-4 before:border-solid before:border-current before:bg-white before:content-[''] after:absolute after:left-0 after:top-0 after:z-[-1] after:h-full after:w-full after:origin-center after:border-4 after:border-solid after:border-current after:bg-white after:content-[''] max-[430px]:!h-[200px] max-[430px]:!w-[40vw]">
+      <div className={`${card} -top-[6%] [transform:rotate(352deg)]`}>
+        <div className={frame}>
           <Link to="/Cashback">
-            <div className="relative aspect-square h-full w-full bg-[#eee] transition-opacity duration-1000 ease-in-out">
+            <div className={photo}>
               <img
                 src={stack1Images[currentStack1Index]}
                 alt=""
-                className="h-full w-full opacity-100 hover:opacity-70"
+                className="h-full w-full object-cover opacity-100 hover:opacity-70"
               />
             </div>
           </Link>
@@ -82,14 +93,14 @@ const HeroSlider = () => {
       </div>
 
       {/* Stack 2 */}
-      <div className="relative h-[400px] w-[300px] overflow-hidden shadow-[2px_3px_6px_1px_rgba(0,0,0,0.2),inset_1px_4px_10px_10px_rgba(0,0,0,0.19)] max-[1024px]:!h-[350px] max-[1024px]:!w-[250px] max-[768px]:!h-[400px] max-[768px]:!w-[40vw] max-[430px]:!h-auto -right-[4%] mt-8 [transform:rotate(1deg)] max-[430px]:!right-0">
-        <div className="relative aspect-[3/2] h-full w-full cursor-pointer bg-white p-[5%] before:absolute before:left-0 before:top-0 before:z-[-1] before:h-full before:w-full before:origin-center before:border-4 before:border-solid before:border-current before:bg-white before:content-[''] after:absolute after:left-0 after:top-0 after:z-[-1] after:h-full after:w-full after:origin-center after:border-4 after:border-solid after:border-current after:bg-white after:content-[''] max-[430px]:!h-[200px] max-[430px]:!w-[40vw]">
+      <div className={`${card} mt-8 [transform:rotate(1deg)]`}>
+        <div className={frame}>
           <Link to="/Gift">
-            <div className="relative aspect-square h-full w-full bg-[#eee] transition-opacity duration-1000 ease-in-out">
+            <div className={photo}>
               <img
                 src={stack2Images[currentStack2Index]}
                 alt=""
-                className="h-full w-full opacity-100 hover:opacity-70"
+                className="h-full w-full object-cover opacity-100 hover:opacity-70"
               />
             </div>
           </Link>
@@ -97,14 +108,14 @@ const HeroSlider = () => {
       </div>
 
       {/* Stack 3 */}
-      <div className="relative h-[400px] w-[300px] overflow-hidden shadow-[2px_3px_6px_1px_rgba(0,0,0,0.2),inset_1px_4px_10px_10px_rgba(0,0,0,0.19)] max-[1024px]:!h-[350px] max-[1024px]:!w-[250px] max-[768px]:!h-[400px] max-[768px]:!w-[40vw] max-[430px]:!h-auto [transform:rotate(11deg)] max-[430px]:left-[-5%]">
-        <div className="relative aspect-[3/2] h-full w-full cursor-pointer bg-white p-[5%] before:absolute before:left-0 before:top-0 before:z-[-1] before:h-full before:w-full before:origin-center before:border-4 before:border-solid before:border-current before:bg-white before:content-[''] after:absolute after:left-0 after:top-0 after:z-[-1] after:h-full after:w-full after:origin-center after:border-4 after:border-solid after:border-current after:bg-white after:content-[''] max-[430px]:!h-[200px] max-[430px]:!w-[40vw]">
+      <div className={`${card} [transform:rotate(11deg)]`}>
+        <div className={frame}>
           <Link to="/SevenOrder">
-            <div className="relative aspect-square h-full w-full bg-[#eee] transition-opacity duration-1000 ease-in-out">
+            <div className={photo}>
               <img
                 src={stack3Images[currentStack3Index]}
                 alt=""
-                className="h-full w-full opacity-100 hover:opacity-70"
+                className="h-full w-full object-cover opacity-100 hover:opacity-70"
               />
             </div>
           </Link>
