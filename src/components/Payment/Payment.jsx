@@ -27,8 +27,8 @@ function Payment() {
   return (
     <>
       <Navbar />
-      <div className="mx-auto my-[50px] w-4/5 max-w-[600px] rounded-[5px] border border-[#ccc] p-5">
-        <h1>Payment</h1>
+      <div className="mx-4 my-8 rounded-[5px] border border-[#ccc] p-4 sm:mx-auto sm:my-[50px] sm:w-4/5 sm:max-w-[600px] sm:p-5">
+        <h1 className="mb-4 text-2xl font-bold">Payment</h1>
         <div className="mb-5 flex justify-center">
           <FaCreditCard
             className={`text-[40px] mx-2.5 cursor-pointer ${paymentMethod === 'card' ? 'text-[#007bff]' : ''}`}
@@ -60,7 +60,7 @@ function Payment() {
                 onClick={() => setSelectedCard('amex')}
               />
             </div>
-            <form onSubmit={handleSubmit} className="flex flex-col">
+            <form onSubmit={handleSubmit} className="flex w-full max-w-[400px] flex-col">
               <label htmlFor="cardNumber" className="mb-[5px]">Card Number:</label>
               <input
                 type="text"

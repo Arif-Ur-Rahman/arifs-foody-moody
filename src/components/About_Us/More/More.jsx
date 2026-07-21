@@ -4,13 +4,13 @@ import { Link } from "react-router-dom";
 
 const More = () => {
   return (
-    <section className="my-5 overflow-x-hidden rounded-tr-[20rem] bg-[linear-gradient(to_right,#FFC727_30%,transparent_30%)] max-[767px]:rounded-tr-[8rem]">
+    <section className="relative my-5 overflow-hidden rounded-tr-[20rem] bg-[linear-gradient(to_right,#FFC727_30%,transparent_30%)] max-[767px]:rounded-tr-[8rem]">
       <img
-        src="../../../assets/About/about-item-menu.png"
+        src={Image}
         className="hidden min-[1200px]:absolute min-[1200px]:ml-[94%] min-[1200px]:mt-[31%] min-[1200px]:block min-[1200px]:h-auto min-[1200px]:w-[100px]"
         alt=""
       />
-      <div className="grid mx-[8%] my-[2%] max-w-full [grid-template-columns:repeat(auto-fit,minmax(50%,50%))] max-[768px]:m-[2%] max-[768px]:grid-cols-1">
+      <div className="grid my-[2%] px-[8%] [grid-template-columns:repeat(auto-fit,minmax(50%,50%))] max-[768px]:grid-cols-1 max-[768px]:px-[2%] max-[768px]:py-[2%]">
         <div className="w-full max-w-full overflow-hidden max-[768px]:mt-8">
           <img src={Image} className="h-auto w-full animate-[spin_45s_linear_infinite] max-[768px]:mt-0 min-[769px]:max-[900px]:mt-36 min-[901px]:max-[1000px]:mt-32 min-[1001px]:max-[1300px]:mt-0" alt="" />
         </div>

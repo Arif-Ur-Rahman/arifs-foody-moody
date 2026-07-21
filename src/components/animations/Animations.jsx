@@ -1,104 +1,95 @@
 import gsap from "gsap";
 
-// Declare a general timeline to use in all the animation functions.
+/**
+ * Preloader.
+ *
+ * This screen exists to cover the app while it gets ready, so its length is
+ * driven by real readiness (see `useAssetsReady`) rather than by a fixed
+ * timeline: the intro plays and holds while assets load, and the exit is
+ * fired only once they are in. The previous version ran a ~9s scripted
+ * sequence against selectors from the template it was lifted from
+ * (`.landing`, `.shapes .shape`, `.main-circle`, …) that do not exist in this
+ * project — so most of that time was a black screen animating nothing, and
+ * the curtain lifted on a timer that knew nothing about the page underneath.
+ */
 
-const tl = gsap.timeline();
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Preloader Animation
-export const preLoaderAnim = () => {
-  tl.to("body", {
-    duration: 0.5,
-    css: { overflowY: "hidden" },
-    ease: "power3.inOut",
-  })
-    .to(".landing", {
-      duration: 0.05,
-      css: { overflowY: "hidden", height: "90vh" },
-    })
-    .to(".texts-container", {
-      duration: 0,
-      opacity: 1,
-      ease: "Power3.easeOut",
-    })
-    .from(".texts-container span", {
-      duration: 1.5,
-      delay: 1,
-      y: 70,
-      skewY: 10,
-      stagger: 0.4,
-      ease: "Power3.easeOut",
-    })
-    .to(".texts-container span", {
-      duration: 1,
-      y: 70,
-      skewY: -20,
-      stagger: 0.2,
-      ease: "Power3.easeOut",
-    })
+// Plays once on mount and holds; `root` is the preloader element, so the
+// selectors stay scoped to it instead of reaching across the document.
+export const preLoaderIntro = (root) => {
+  if (!root) return null;
+  const q = gsap.utils.selector(root);
 
-    .to(".landing", {
-      duration: 0.05,
-      css: { overflowY: "hidden", height: "unset" },
-    })
-    .to("body", {
-      duration: 0.1,
-      css: { overflowY: "scroll" },
-      ease: "power3.inOut",
-    })
-    .from(".landing__top .sub", {
-      duration: 1,
+  if (prefersReducedMotion()) {
+    gsap.set(q(".pl-mark, .pl-word, .pl-meta"), { opacity: 1, y: 0, skewY: 0 });
+    return null;
+  }
+
+  return gsap
+    .timeline()
+    .from(q(".pl-mark"), {
+      duration: 0.9,
+      scale: 0.7,
       opacity: 0,
-      y: 80,
-      ease: "expo.easeOut",
+      ease: "back.out(1.6)",
+    })
+    .from(
+      q(".pl-word"),
+      {
+        duration: 1.1,
+        y: 70,
+        skewY: 8,
+        opacity: 0,
+        stagger: 0.18,
+        ease: "power3.out",
+      },
+      "-=0.45"
+    )
+    .from(
+      q(".pl-meta"),
+      { duration: 0.6, y: 16, opacity: 0, ease: "power2.out" },
+      "-=0.6"
+    );
+};
+
+// Fired when the app is ready. `onDone` is passed as a reference — the old
+// code wrote `onComplete: someFn()`, which called the callbacks while the
+// timeline was still being built instead of when it finished.
+export const preLoaderExit = (root, onDone) => {
+  if (!root) {
+    if (onDone) onDone();
+    return null;
+  }
+
+  if (prefersReducedMotion()) {
+    if (onDone) onDone();
+    return null;
+  }
+
+  const q = gsap.utils.selector(root);
+
+  return gsap
+    .timeline({ onComplete: onDone })
+    .to(q(".pl-word"), {
+      duration: 0.5,
+      y: -50,
+      skewY: -8,
+      opacity: 0,
+      stagger: 0.08,
+      ease: "power3.in",
     })
     .to(
-      ".preloader",
-      {
-        duration: 1.5,
-        height: "0vh",
-        ease: "Power3.easeOut",
-        onComplete: mobileLanding(),
-      },
-      "-=2"
+      q(".pl-mark, .pl-meta"),
+      { duration: 0.4, y: -20, opacity: 0, ease: "power2.in" },
+      "-=0.45"
     )
-    .from(".landing__main .text", {
-      duration: 2,
-      // scale: 0,
-      y: 10,
-      opacity: 0,
-      stagger: {
-        amount: 2,
-      },
-      ease: "power3.easeInOut",
-    })
-    .from(".links .item", {
-      duration: 0.5,
-      opacity: 0,
-      delay: window.innerWidth < 763 ? -3 : -0.6,
-      // y: 80,
-      stagger: {
-        amount: 0.5,
-      },
-      ease: "expo.easeOut",
-      onComplete: animateMainShape(),
-    })
-    .from(".main-circle", {
-      duration: 1,
-      opacity: 0,
-      ease: "power3.easeInOut",
-      onComplete: animateShapes(),
-    })
-    .from(".shapes .shape", {
-      duration: 1,
-      opacity: 0,
-      delay: -1,
-      ease: "power3.easeInOut",
-      stagger: 1,
-    })
-    .to(".preloader", {
-      duration: 0,
-      css: { display: "none" },
-    });
+    // Anchored at the bottom, so collapsing the height wipes the curtain
+    // downward and hands the page over from the top.
+    .to(root, { duration: 1, height: "0vh", ease: "power3.inOut" }, "-=0.1");
 };
 
 export const openMenu = () => {};
@@ -108,80 +99,11 @@ export const closeMenu = () => {};
 // recurrent animations
 export const fadeUp = (el, delay = 0) => {};
 
-export const mobileLanding = () => {
-  window.innerWidth < 763 &&
-    tl.from(".landing__main2", {
-      duration: 1,
-      delay: 0,
-      opacity: 0,
-      y: 80,
-      ease: "expo.easeOut",
-    });
-};
-
-const animateShapes = () => {
-  const infiniteTl = gsap.timeline({
-    repeat: -1,
-  });
-  infiniteTl
-    .to(".shapes .shape", {
-      duration: 4,
-      rotate: 360,
-      delay: -1,
-      ease: "power3.easeInOut",
-      stagger: 2,
-    })
-    .to(".shapes .shape-3", {
-      duration: 1,
-      rotate: 360,
-      delay: -2,
-      ease: "power3.easeInOut",
-    })
-    .to(".shapes .shape", {
-      duration: 3,
-      rotate: 0,
-      ease: "power3.easeInOut",
-      stagger: 1,
-    })
-    .to(".shapes .shape", {
-      duration: 1,
-      opacity: 0,
-      delay: -1,
-      ease: "power3.easeInOut",
-      stagger: 1,
-    })
-    .to(".shapes .shape", {
-      duration: 1.5,
-      opacity: 1,
-      ease: "power3.easeInOut",
-      stagger: 1,
-    });
-};
-
-const animateMainShape = () => {
-  const infiniteTl = gsap.timeline({
-    repeat: -1,
-  });
-  infiniteTl
-    .to(".shapes .main-circle", {
-      duration: 6,
-      x: -30,
-      y: -50,
-      ease: "expo.easeOut",
-    })
-    .to(".shapes .main-circle", {
-      duration: 6,
-      x: -30,
-      y: 50,
-      ease: "expo.easeOut",
-    })
-    .to(".shapes .main-circle", {
-      duration: 4,
-      x: 0,
-      y: 0,
-      ease: "expo.easeOut",
-    });
-};
+// `mobileLanding`, `animateShapes` and `animateMainShape` lived here. They
+// were called only by the old preloader timeline and drove `.landing__main2`,
+// `.shapes .shape` and `.main-circle` — none of which exist in this project.
+// The last of them also referenced the module-level timeline that went with
+// the old preloader, so they no longer compiled.
 
 export const boxHover = (e) => {
   const tl = gsap.timeline();

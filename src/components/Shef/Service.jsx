@@ -51,7 +51,7 @@ const Services = () => {
               You can take our Chef At your Home including our following services:
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 md:gap-5 place-items-center mb-24 ">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-5 place-items-center mb-24 px-4 sm:px-6">
             {ServicesData.map((service) => (
               <div
                 data-aos="zoom-in"
@@ -62,7 +62,7 @@ const Services = () => {
                   <img
                     src={service.img}
                     alt=""
-                    className="max-w-[250px] h-[220px] block mx-auto transform -translate-y-14
+                    className="w-full max-w-[250px] h-[220px] object-contain block mx-auto transform -translate-y-14
                   group-hover:scale-105 group-hover:rotate-6 duration-300"
                   />
                 </div>

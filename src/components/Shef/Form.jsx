@@ -53,10 +53,10 @@ const Form = () => {
 
   return (
     <div className="mx-auto max-w-[600px] rounded-[10px] bg-white p-[30px] py-10 shadow-[0_0_10px_rgba(0,0,0,0.1)] max-[768px]:max-w-[90%] max-[768px]:p-5">
-        <h1>Request a Chef</h1>
+        <h1 className="mb-2 text-xl font-bold text-[#333] sm:text-2xl">Request a Chef</h1>
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="name">
+          <label htmlFor="name" className="mb-[5px] mt-4 block font-medium text-[#333]">
             Name
           </label>
           <input
@@ -71,7 +71,7 @@ const Form = () => {
           />
         </div>
         <div>
-          <label htmlFor="email">
+          <label htmlFor="email" className="mb-[5px] mt-4 block font-medium text-[#333]">
             Email
           </label>
           <input
@@ -86,7 +86,7 @@ const Form = () => {
           />
         </div>
         <div>
-          <label htmlFor="contactNumber">
+          <label htmlFor="contactNumber" className="mb-[5px] mt-4 block font-medium text-[#333]">
             Contact Number
           </label>
           <input
@@ -101,7 +101,7 @@ const Form = () => {
           />
         </div>
         <div>
-          <label htmlFor="address">
+          <label htmlFor="address" className="mb-[5px] mt-4 block font-medium text-[#333]">
             Address
           </label>
           <input
@@ -116,7 +116,7 @@ const Form = () => {
           />
         </div>
         <div>
-          <label htmlFor="event">
+          <label htmlFor="event" className="mb-[5px] mt-4 block font-medium text-[#333]">
             Event
           </label>
           <input
@@ -131,7 +131,7 @@ const Form = () => {
           />
         </div>
         <div>
-          <label htmlFor="selectedChef">
+          <label htmlFor="selectedChef" className="mb-[5px] mt-4 block font-medium text-[#333]">
             Select Chef
           </label>
           <select
@@ -150,11 +150,11 @@ const Form = () => {
             ))}
           </select>
           {formData.selectedChef && (
-            <img src={chefsList.find((chef) => chef.name === formData.selectedChef)?.image} alt="Chef" />
+            <img src={chefsList.find((chef) => chef.name === formData.selectedChef)?.image} alt="Chef" className="mt-3 h-auto w-full max-w-[200px] rounded-[5px]" />
           )}
         </div>
         <div>
-          <label htmlFor="specialNote">
+          <label htmlFor="specialNote" className="mb-[5px] mt-4 block font-medium text-[#333]">
             Any Special Note
           </label>
           <textarea
@@ -168,12 +168,16 @@ const Form = () => {
           />
         </div>
         {/* Google reCAPTCHA */}
-        <ReCAPTCHA
-          sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
-          onChange={(value) => setIsCaptchaVerified(value)}
-        />
+        <div className="h-[78px] overflow-hidden">
+          <div className="origin-top-left scale-[0.78] sm:scale-100">
+            <ReCAPTCHA
+              sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
+              onChange={(value) => setIsCaptchaVerified(value)}
+            />
+          </div>
+        </div>
         <div>
-          <button type="submit">
+          <button type="submit" className="mt-4 w-full cursor-pointer rounded-[5px] border-none bg-[#f15f2a] px-5 py-2.5 font-bold text-white transition-colors duration-300 hover:bg-[#f04c10] sm:w-auto">
             Submit
           </button>
         </div>

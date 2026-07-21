@@ -15,16 +15,16 @@ const Login = () => {
   };
 
   return (
-    <div className="relative flex h-screen items-center justify-center bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e]">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e] p-4">
       <form
         onSubmit={handleSubmit}
-        className="w-[350px] overflow-hidden rounded-[10px] bg-cover bg-center bg-no-repeat text-white shadow-[5px_20px_50px_#000]"
+        className="w-full max-w-[350px] overflow-hidden rounded-[10px] bg-cover bg-center bg-no-repeat py-6 text-center text-white shadow-[5px_20px_50px_#000]"
         style={{
           backgroundImage:
             "url(\"https://doc-08-2c-docs.googleusercontent.com/docs/securesc/68c90smiglihng9534mvqmq1946dmis5/fo0picsp1nhiucmc0l25s29respgpr4j/1631524275000/03522360960922298374/03522360960922298374/1Sx0jhdpEpnNIydS4rnN4kHSJtU1EyWka?e=view&authuser=0&nonce=gcrocepgbb17m&user=03522360960922298374&hash=tfhgbs86ka6divo3llbvp93mg4csvb38\")",
         }}
       >
-        <h2 className="mb-5 text-center text-[40px]">Login</h2>
+        <h2 className="mb-5 text-center text-[32px] sm:text-[40px]">Login</h2>
         <div className="mb-5">
           <input
             type="email"

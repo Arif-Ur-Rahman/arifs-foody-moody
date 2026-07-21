@@ -37,9 +37,9 @@ function UserProfile() {
   };
 
   return (
-    <div className="h-full w-full bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e]">
-    <div className="mx-auto flex max-w-[600px] flex-col items-center rounded-[10px] bg-gradient-to-b from-[#221a68] via-[#302b63] to-[#24243e] p-5 text-[#333] shadow-[5px_20px_50px_#000]">
-      <img src={user.image} alt="User" className="mb-2.5 h-[150px] w-[150px] rounded-full object-cover shadow-[5px_20px_50px_#000]" />
+    <div className="min-h-screen w-full bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e] p-4 sm:p-8">
+    <div className="mx-auto flex w-full max-w-[600px] flex-col items-center rounded-[10px] bg-gradient-to-b from-[#221a68] via-[#302b63] to-[#24243e] p-4 text-[#333] shadow-[5px_20px_50px_#000] sm:p-5">
+      <img src={user.image} alt="User" className="mb-2.5 h-[120px] w-[120px] rounded-full object-cover shadow-[5px_20px_50px_#000] sm:h-[150px] sm:w-[150px]" />
       <label className="relative mb-5 inline-block cursor-pointer text-[24px] text-[#b6b6b6]">
         <FaCamera />
         <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />

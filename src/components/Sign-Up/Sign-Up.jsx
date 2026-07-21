@@ -53,17 +53,17 @@ function SignUp() {
   };
 
   return (
-    <div className="relative flex h-screen items-center justify-center bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e]">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e] p-4">
       <ToastContainer />
-      <div className="absolute h-full w-full overflow-auto">
+      <div className="w-full">
         <div
-          className="mx-auto w-[350px] rounded-[10px] bg-cover bg-center bg-no-repeat p-5 text-white shadow-[5px_20px_50px_#000]"
+          className="mx-auto w-full max-w-[380px] rounded-[10px] bg-cover bg-center bg-no-repeat p-4 text-white shadow-[5px_20px_50px_#000] sm:p-5"
           style={{
             backgroundImage:
               "url(\"https://doc-08-2c-docs.googleusercontent.com/docs/securesc/68c90smiglihng9534mvqmq1946dmis5/fo0picsp1nhiucmc0l25s29respgpr4j/1631524275000/03522360960922298374/03522360960922298374/1Sx0jhdpEpnNIydS4rnN4kHSJtU1EyWka?e=view&authuser=0&nonce=gcrocepgbb17m&user=03522360960922298374&hash=tfhgbs86ka6divo3llbvp93mg4csvb38\")",
           }}
         >
-          <h2 className="mb-5 text-center text-[40px]">Create Account</h2>
+          <h2 className="mb-5 text-center text-[30px] sm:text-[40px]">Create Account</h2>
           <form onSubmit={handleSubmit(onSubmit)} method="post">
             <div className="mb-5">
               <input
@@ -188,10 +188,16 @@ function SignUp() {
               />
             </div>
 
-            <ReCAPTCHA
-              sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
-              onChange={handleCaptchaChange}
-            />
+            {/* The widget renders at a fixed 304px, wider than a 320px phone
+                allows once padding is applied, so shrink it on small screens. */}
+            <div className="h-[78px] overflow-hidden">
+              <div className="origin-top-left scale-[0.78] sm:scale-100">
+                <ReCAPTCHA
+                  sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
+                  onChange={handleCaptchaChange}
+                />
+              </div>
+            </div>
             <button
               type="submit"
               className="mx-auto mb-2.5 mt-[30px] block h-10 w-4/5 cursor-pointer rounded-[5px] border-none bg-[#53358c] text-base font-bold text-white outline-none transition-colors duration-200 ease-in hover:bg-[#733ade]"
