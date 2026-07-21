@@ -3,7 +3,6 @@ import Navbar from '../../components/Navbar/Navbar';
 import Footer from '../../container/Footer/Footer';
 import { FaCreditCard, FaMoneyBillAlt } from 'react-icons/fa';
 import { FaCcVisa, FaCcMastercard, FaPaypal, FaCcAmex } from 'react-icons/fa';
-import './Payment.css'; // You'll need to create this CSS file for styling
 
 function Payment() {
   const [paymentMethod, setPaymentMethod] = useState('card');
@@ -28,75 +27,78 @@ function Payment() {
   return (
     <>
       <Navbar />
-      <div className="payment-container">
+      <div className="mx-auto my-[50px] w-4/5 max-w-[600px] rounded-[5px] border border-[#ccc] p-5">
         <h1>Payment</h1>
-        <div className="payment-methods">
+        <div className="mb-5 flex justify-center">
           <FaCreditCard
-            className={paymentMethod === 'card' ? 'active' : ''}
+            className={`text-[40px] mx-2.5 cursor-pointer ${paymentMethod === 'card' ? 'text-[#007bff]' : ''}`}
             onClick={() => handlePaymentMethodChange('card')}
           />
           <FaMoneyBillAlt
-            className={paymentMethod === 'cash' ? 'active' : ''}
+            className={`text-[40px] mx-2.5 cursor-pointer ${paymentMethod === 'cash' ? 'text-[#007bff]' : ''}`}
             onClick={() => handlePaymentMethodChange('cash')}
           />
         </div>
         {paymentMethod === 'card' && (
-          <div className="card-payment">
+          <div className="flex flex-col items-center">
             <h2>Select Card Type:</h2>
-            <div className="card-options">
+            <div className="mb-5 flex">
               <FaCcVisa
-                className={selectedCard === 'visa' ? 'active visa' : 'visa'}
+                className={`text-[30px] mr-2.5 cursor-pointer ${selectedCard === 'visa' ? 'text-[#007bff]' : 'text-[blue]'}`}
                 onClick={() => setSelectedCard('visa')}
               />
               <FaCcMastercard
-                className={selectedCard === 'mastercard' ? 'active mastercard' : 'mastercard'}
+                className={`text-[30px] mr-2.5 cursor-pointer ${selectedCard === 'mastercard' ? 'text-[#007bff]' : 'text-[red]'}`}
                 onClick={() => setSelectedCard('mastercard')}
               />
               <FaPaypal
-                className={selectedCard === 'paypal' ? 'active paypal' : 'paypal'}
+                className={`text-[30px] mr-2.5 cursor-pointer ${selectedCard === 'paypal' ? 'text-[#007bff]' : 'text-[orange]'}`}
                 onClick={() => setSelectedCard('paypal')}
               />
               <FaCcAmex
-                className={selectedCard === 'amex' ? 'active amex' : 'amex'}
+                className={`text-[30px] mr-2.5 cursor-pointer ${selectedCard === 'amex' ? 'text-[#007bff]' : 'text-[green]'}`}
                 onClick={() => setSelectedCard('amex')}
               />
             </div>
-            <form onSubmit={handleSubmit} className="payment-form">
-              <label htmlFor="cardNumber">Card Number:</label>
+            <form onSubmit={handleSubmit} className="flex flex-col">
+              <label htmlFor="cardNumber" className="mb-[5px]">Card Number:</label>
               <input
                 type="text"
                 id="cardNumber"
                 value={cardNumber}
                 onChange={(e) => setCardNumber(e.target.value)}
                 required
+                className="mb-[15px] rounded-[5px] border border-[#ccc] p-2.5"
               />
 
-              <label htmlFor="expiry">Expiry Date:</label>
+              <label htmlFor="expiry" className="mb-[5px]">Expiry Date:</label>
               <input
                 type="text"
                 id="expiry"
                 value={expiry}
                 onChange={(e) => setExpiry(e.target.value)}
                 required
+                className="mb-[15px] rounded-[5px] border border-[#ccc] p-2.5"
               />
 
-              <label htmlFor="cvc">CVC:</label>
+              <label htmlFor="cvc" className="mb-[5px]">CVC:</label>
               <input
                 type="text"
                 id="cvc"
                 value={cvc}
                 onChange={(e) => setCvc(e.target.value)}
                 required
+                className="mb-[15px] rounded-[5px] border border-[#ccc] p-2.5"
               />
 
-              <button type="submit" className="pay-button">
+              <button type="submit" className="cursor-pointer rounded-[5px] bg-[#007bff] px-5 py-2.5 text-white hover:bg-[#0056b3]">
                 Payment
               </button>
             </form>
           </div>
         )}
         {paymentMethod === 'cash' && (
-          <div className="cash-payment">
+          <div className="text-center">
             <h2>Cash On Delivery</h2>
             <p>Please have the exact amount ready for when your order arrives.</p>
           </div>

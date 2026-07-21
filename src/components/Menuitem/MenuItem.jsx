@@ -1,21 +1,19 @@
 import React from 'react';
 
-import './MenuItem.css';
-
 const MenuItem = ({title,price,tags}) => (
-  <div className="app__menuitem">
-  <div className="app__menuitem-head">
-    <div className="app__menuitem-name">
-      <p className="p__cormorant" style={{ color: '#DCCA87' }}>{title}</p>
+  <div className="my-4 flex w-full flex-col">
+  <div className="flex items-center justify-between">
+    <div className="flex-1">
+      <p className="p__cormorant text-golden">{title}</p>
     </div>
-    <div className="app__menuitem-dash" />
-    <div className="app__menuitem-price">
+    <div className="mx-4 h-px w-[90px] bg-golden" />
+    <div className="flex items-end justify-end">
       <p className="p__cormorant">{price}</p>
     </div>
   </div>
 
-  <div className="app__menuitem-sub">
-    <p className="p__opensans" style={{ color: '#AAAAAA' }}>{tags}</p>
+  <div className="mt-[0.2rem] w-full">
+    <p className="p__opensans text-graymuted">{tags}</p>
   </div>
 </div>
 );

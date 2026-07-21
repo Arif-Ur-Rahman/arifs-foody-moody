@@ -1,5 +1,4 @@
 import React from "react";
-import "../FeatureCard/FeatureCard.css";
 import { FaCity } from "react-icons/fa";
 import { IoFastFoodOutline } from "react-icons/io5";
 import { SiSongoda } from "react-icons/si";
@@ -20,10 +19,8 @@ const FeatureCard = () => {
         "We are offering 200% Cashback! 200% Euro Points on your every payment!",
 
       insideLink: "/Cashback",
-      color: "card-front__tp--city",
-      textColor: "card-front__text-view--city",
-      buttonColor: "inside-page__btn--city",
-      icon: <FaCity className="card-front__icon" />,
+      variant: "city",
+      icon: <FaCity className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
     },
     {
       OutSideTitle: "Special Day Gift",
@@ -33,10 +30,8 @@ const FeatureCard = () => {
       insideDescription:
         "On your special day like Birthday or Anniversary, We provide a Gift",
       insideLink: "/Gift",
-      color: "card-front__tp--ski",
-      textColor: "card-front__text-view--ski",
-      buttonColor: "inside-page__btn--ski",
-      icon: <IoFastFoodOutline className="card-front__icon" />,
+      variant: "ski",
+      icon: <IoFastFoodOutline className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
     },
     {
       OutSideTitle: "Deal Of The Day",
@@ -47,10 +42,8 @@ const FeatureCard = () => {
         "One Food for Each Day, With Surprising Offer & Many More!",
 
       insideLink: "/Deal",
-      color: "card-front__tp--beach",
-      textColor: "card-front__text-view--beach",
-      buttonColor: "inside-page__btn--beach",
-      icon: <SiSongoda className="card-front__icon" />,
+      variant: "beach",
+      icon: <SiSongoda className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
     },
     {
       OutSideTitle: "7 Days Order Bonus",
@@ -60,10 +53,8 @@ const FeatureCard = () => {
       insideDescription:
         "If someone Orders 7 days in a row, We will provide Bonus!",
       insideLink: "/SevenOrder",
-      color: "card-front__tp--camping",
-      textColor: "card-front__text-view--camping",
-      buttonColor: "inside-page__btn--camping",
-      icon: <MdCampaign className="card-front__icon" />,
+      variant: "camping",
+      icon: <MdCampaign className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
     },
     {
       OutSideTitle: "City break",
@@ -73,10 +64,8 @@ const FeatureCard = () => {
       insideDescription:
         "As cities never sleep, there are always something going on, no matter what time!",
       insideLink: "/shef",
-      color: "card-front__tp--city",
-      textColor: "card-front__text-view--city",
-      buttonColor: "inside-page__btn--city",
-      icon: <FaCity className="card-front__icon" />,
+      variant: "city",
+      icon: <FaCity className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
     },
     {
       OutSideTitle: "City break",
@@ -87,15 +76,13 @@ const FeatureCard = () => {
         "As cities never sleep, there are always something going on, no matter what time!",
 
       insideLink: "/Subscription",
-      color: "card-front__tp--ski",
-      textColor: "card-front__text-view--ski",
-      buttonColor: "inside-page__btn--ski",
-      icon: <CiDiscount1 className="card-front__icon" />,
+      variant: "ski",
+      icon: <CiDiscount1 className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
     },
   ];
   return (
-    <main class="main">
-      <section class="card-area">
+    <main className="flex h-screen w-full flex-col justify-center bg-black max-[768px]:h-auto max-[768px]:overflow-hidden max-[768px]:p-4">
+      <section className="grid grid-cols-3 items-center gap-8 p-4 max-[768px]:grid-cols-1 max-[500px]:grid-cols-1">
         {videos.map((video) => (
           <FlipCard
             OutSideTitle={video.OutSideTitle}
@@ -104,9 +91,7 @@ const FeatureCard = () => {
             insideTitle={video.insideTitle}
             insideDescription={video.insideDescription}
             insidelink={video.insideLink}
-            color={video.color}
-            textColor={video.textColor}
-            buttonColor={video.buttonColor}
+            variant={video.variant}
             icon={video.icon}
           />
         ))}

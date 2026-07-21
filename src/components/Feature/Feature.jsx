@@ -2,7 +2,6 @@
 import React from "react";
 import Navbar from "../Navbar/Navbar";
 import { Footer } from "../../container";
-import "./Feature.css";
 import Hero from "./Hero/Hero";
 import FeatureCard from "../FeatureCard/FeatureCard";
 

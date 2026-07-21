@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './UserProfile.css';
 import { FaCamera } from 'react-icons/fa';
 import User from '../../../assets/Me.jpg';
 
@@ -38,16 +37,16 @@ function UserProfile() {
   };
 
   return (
-    <div className="full_page">
-    <div className="user-profile">
-      <img src={user.image} alt="User" />
-      <label className="camera-icon">
+    <div className="h-full w-full bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e]">
+    <div className="mx-auto flex max-w-[600px] flex-col items-center rounded-[10px] bg-gradient-to-b from-[#221a68] via-[#302b63] to-[#24243e] p-5 text-[#333] shadow-[5px_20px_50px_#000]">
+      <img src={user.image} alt="User" className="mb-2.5 h-[150px] w-[150px] rounded-full object-cover shadow-[5px_20px_50px_#000]" />
+      <label className="relative mb-5 inline-block cursor-pointer text-[24px] text-[#b6b6b6]">
         <FaCamera />
-        <input type="file" accept="image/*" onChange={handleImageChange} />
+        <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
       </label>
-      <form className="info" onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="name">Name</label>
+      <form className="w-full" onSubmit={handleSubmit}>
+        <div className="mb-[15px]">
+          <label htmlFor="name" className="mb-[5px] block font-bold text-white">Name</label>
           {isEditing ? (
             <input
               type="text"
@@ -55,13 +54,14 @@ function UserProfile() {
               name="name"
               value={user.name}
               onChange={handleChange}
+              className="w-full rounded-[5px] border border-[#ccc] p-2.5"
             />
           ) : (
-            <div className="fixed-field">{user.name}</div>
+            <div className="rounded-[5px] border border-[#ccc] bg-[#e9ecef] p-2.5">{user.name}</div>
           )}
         </div>
-        <div>
-          <label htmlFor="email">Email</label>
+        <div className="mb-[15px]">
+          <label htmlFor="email" className="mb-[5px] block font-bold text-white">Email</label>
           {isEditing ? (
             <input
               type="email"
@@ -69,22 +69,33 @@ function UserProfile() {
               name="email"
               value={user.email}
               onChange={handleChange}
+              className="w-full rounded-[5px] border border-[#ccc] p-2.5"
             />
           ) : (
-            <div className="fixed-field">{user.email}</div>
+            <div className="rounded-[5px] border border-[#ccc] bg-[#e9ecef] p-2.5">{user.email}</div>
           )}
         </div>
-        <div>
-          <label htmlFor="phone">Phone</label>
-          <div className="fixed-field">{user.phone}</div>
+        <div className="mb-[15px]">
+          <label htmlFor="phone" className="mb-[5px] block font-bold text-white">Phone</label>
+          <div className="rounded-[5px] border border-[#ccc] bg-[#e9ecef] p-2.5">{user.phone}</div>
         </div>
-        <div>
-          <label htmlFor="address">Address</label>
-          <div className="fixed-field">{user.address}</div>
+        <div className="mb-[15px]">
+          <label htmlFor="address" className="mb-[5px] block font-bold text-white">Address</label>
+          <div className="rounded-[5px] border border-[#ccc] bg-[#e9ecef] p-2.5">{user.address}</div>
         </div>
-        {isEditing && <button type="submit">Update Profile</button>}
+        {isEditing && (
+          <button
+            type="submit"
+            className="mt-5 cursor-pointer rounded-[5px] border-none bg-[#007bff] px-5 py-2.5 text-white hover:bg-[#0056b3]"
+          >
+            Update Profile
+          </button>
+        )}
       </form>
-      <button onClick={() => setIsEditing(!isEditing)}>
+      <button
+        onClick={() => setIsEditing(!isEditing)}
+        className="mt-5 cursor-pointer rounded-[5px] border-none bg-[#007bff] px-5 py-2.5 text-white hover:bg-[#0056b3]"
+      >
         {isEditing ? 'Cancel' : 'Edit Profile'}
       </button>
     </div>

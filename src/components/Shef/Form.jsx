@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
-import './Form.css';
 import Shef1Image from '../../assets/Shef1.png';
 import Shef2Image from '../../assets/Shef2.png';
 import Shef3Image from '../../assets/Shef3.png';
@@ -53,11 +52,11 @@ const Form = () => {
   };
 
   return (
-    <div className="form-container py-10">
-        <h1 className="form-title">Request a Chef</h1>
-      <form onSubmit={handleSubmit} className="form">
-        <div className="form-group">
-          <label htmlFor="name" className="form-label">
+    <div className="mx-auto max-w-[600px] rounded-[10px] bg-white p-[30px] py-10 shadow-[0_0_10px_rgba(0,0,0,0.1)] max-[768px]:max-w-[90%] max-[768px]:p-5">
+        <h1>Request a Chef</h1>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="name">
             Name
           </label>
           <input
@@ -67,12 +66,12 @@ const Form = () => {
             value={formData.name}
             onChange={handleChange}
             placeholder="Enter your name"
-            className="form-input"
+            className="w-full rounded-[5px] border border-[#ccc] p-2.5 text-base max-[768px]:text-sm"
             required
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="email" className="form-label">
+        <div>
+          <label htmlFor="email">
             Email
           </label>
           <input
@@ -82,12 +81,12 @@ const Form = () => {
             value={formData.email}
             onChange={handleChange}
             placeholder="Enter your email"
-            className="form-input"
+            className="w-full rounded-[5px] border border-[#ccc] p-2.5 text-base max-[768px]:text-sm"
             required
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="contactNumber" className="form-label">
+        <div>
+          <label htmlFor="contactNumber">
             Contact Number
           </label>
           <input
@@ -97,12 +96,12 @@ const Form = () => {
             value={formData.contactNumber}
             onChange={handleChange}
             placeholder="Enter your contact number"
-            className="form-input"
+            className="w-full rounded-[5px] border border-[#ccc] p-2.5 text-base max-[768px]:text-sm"
             required
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="address" className="form-label">
+        <div>
+          <label htmlFor="address">
             Address
           </label>
           <input
@@ -112,12 +111,12 @@ const Form = () => {
             value={formData.address}
             onChange={handleChange}
             placeholder="Enter your address"
-            className="form-input"
+            className="w-full rounded-[5px] border border-[#ccc] p-2.5 text-base max-[768px]:text-sm"
             required
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="event" className="form-label">
+        <div>
+          <label htmlFor="event">
             Event
           </label>
           <input
@@ -127,12 +126,12 @@ const Form = () => {
             value={formData.event}
             onChange={handleChange}
             placeholder="Enter the event details"
-            className="form-input"
+            className="w-full rounded-[5px] border border-[#ccc] p-2.5 text-base max-[768px]:text-sm"
             required
           />
         </div>
-        <div className="form-group">
-          <label htmlFor="selectedChef" className="form-label">
+        <div>
+          <label htmlFor="selectedChef">
             Select Chef
           </label>
           <select
@@ -140,7 +139,7 @@ const Form = () => {
             name="selectedChef"
             value={formData.selectedChef}
             onChange={handleChefSelect}
-            className="form-input"
+            className="w-full rounded-[5px] border border-[#ccc] p-2.5 text-base max-[768px]:text-sm"
             required
           >
             <option value="">Select a chef</option>
@@ -151,11 +150,11 @@ const Form = () => {
             ))}
           </select>
           {formData.selectedChef && (
-            <img src={chefsList.find((chef) => chef.name === formData.selectedChef)?.image} alt="Chef" className="chef-image" />
+            <img src={chefsList.find((chef) => chef.name === formData.selectedChef)?.image} alt="Chef" />
           )}
         </div>
-        <div className="form-group">
-          <label htmlFor="specialNote" className="form-label">
+        <div>
+          <label htmlFor="specialNote">
             Any Special Note
           </label>
           <textarea
@@ -165,17 +164,16 @@ const Form = () => {
             onChange={handleChange}
             placeholder="Enter any special note here"
             rows={4}
-            className="form-textarea"
+            className="w-full rounded-[5px] border border-[#ccc] p-2.5 text-base max-[768px]:text-sm"
           />
         </div>
         {/* Google reCAPTCHA */}
         <ReCAPTCHA
           sitekey="6LeZAKApAAAAADIDKMBS_b0nhKqsNWLQB04fgP9a"
           onChange={(value) => setIsCaptchaVerified(value)}
-          className="recaptcha-container"
         />
-        <div className="form-group">
-          <button type="submit" className="form-submit">
+        <div>
+          <button type="submit">
             Submit
           </button>
         </div>

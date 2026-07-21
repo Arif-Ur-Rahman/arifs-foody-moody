@@ -1,5 +1,4 @@
 import React, { useContext, useState } from "react";
-import styles from "./Menu.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartPlus, faEye } from "@fortawesome/free-solid-svg-icons";
 import food1 from "../../assets/Food_Image/Food1.jpg";
@@ -112,8 +111,8 @@ function Menu() {
   };
 
   return (
-    <div className={styles.container}>
-      <div className={styles.foodItems}>
+    <div className="p-5">
+      <div className="flex flex-wrap justify-around">
         {products.map((data) => (
           <FoodCard
             key= {data.id}
@@ -144,46 +143,46 @@ function FoodCard({
     setShowModal(!showModal);
   };
   return (
-    <div className={styles.foodCard}>
-      <img src={image} alt="Food" className={styles.foodImage} />
-      <div className={styles.details}>
-        <h2 className={styles.title}>{title}</h2>
-        <div className={styles.price}>
-          <div className={`${styles.oldPriceCircle} ${styles.priceCircle}`}>
-            <span className={styles.oldPrice}>${oldPrice}</span>
+    <div className="group relative mb-5 w-[calc(33.33%-90px)] overflow-hidden rounded-lg border border-[#ccc] transition-shadow duration-300 ease-in-out hover:shadow-[0_0_15px_rgba(0,0,0,0.5)] max-[768px]:w-[calc(90%-20px)]">
+      <img src={image} alt="Food" className="h-auto w-full" />
+      <div className="p-[15px]">
+        <h2 className="text-center text-2xl font-bold not-italic text-[#333] [font-family:'Pacifico',cursive]">{title}</h2>
+        <div className="absolute top-[15px] flex w-[calc(100%-30px)] justify-between text-white">
+          <div className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#ccc]">
+            <span className="font-bold">${oldPrice}</span>
           </div>
-          <div className={`${styles.newPriceCircle} ${styles.priceCircle}`}>
-            <span className={`${styles.newPrice} ${styles.biggerPrice}`}>
+          <div className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[green]">
+            <span className="font-bold">
               ${newPrice}
             </span>
           </div>
         </div>
-        <div className={styles.ingredients}>
+        <div>
           <span>Main Ingredients: {ingredients}</span>
         </div>
-        <div className={styles.icons}>
-          <div className={styles.iconContainer} onClick={addToCart}>
-            <FontAwesomeIcon icon={faCartPlus} className={styles.icon} />
+        <div className="invisible absolute right-[15px] top-1/2 -translate-y-1/2 group-hover:visible">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#474444] text-white transition-colors duration-300 ease-in-out hover:cursor-pointer hover:bg-[orange]" onClick={addToCart}>
+            <FontAwesomeIcon icon={faCartPlus} />
           </div>
-          <div className={styles.iconContainer} onClick={toggleModal}>
-            <FontAwesomeIcon icon={faEye} className={styles.icon} />
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#474444] text-white transition-colors duration-300 ease-in-out hover:cursor-pointer hover:bg-[orange]" onClick={toggleModal}>
+            <FontAwesomeIcon icon={faEye} />
           </div>
         </div>
       </div>
       {showModal && (
-        <div className={styles.modal}>
-          <div className={styles.modalContent}>
-            <span onClick={toggleModal} className={styles.close}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
+          <div className="relative w-full max-w-[600px] rounded-lg bg-white p-5 shadow-[0_2px_5px_rgba(0,0,0,0.2)]">
+            <span onClick={toggleModal} className="absolute right-2.5 top-2.5 cursor-pointer text-2xl text-[#555]">
               &times;
             </span>
-            <img src={image} alt="Food" className={styles.modalImage} />
-            <h2>{title}</h2>
-            <div>
+            <img src={image} alt="Food" className="mb-5 max-h-[300px] w-full rounded-lg object-cover" />
+            <h2 className="mb-2.5 text-2xl">{title}</h2>
+            <div className="mb-2.5">
               <span>Old Price: ${oldPrice}</span>
               <span>New Price: ${newPrice}</span>
             </div>
-            <div>Main Ingredients: {ingredients}</div>
-            <button onClick={addToCart}>Buy</button>
+            <div className="mb-2.5">Main Ingredients: {ingredients}</div>
+            <button onClick={addToCart} className="cursor-pointer rounded-[5px] border-none bg-[#007bff] px-5 py-2.5 text-[#a90a0a] hover:bg-[#0056b3]">Buy</button>
           </div>
         </div>
       )}

@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import Navbar from "../Navbar/Navbar";
 import { Footer } from "../../container";
 import Menu from "./Menu";
-import "./ThaiFood.css";
 
 function ThaiFood() {
 
@@ -22,7 +21,7 @@ function ThaiFood() {
     return buttons.map((button) => (
       <button
         key={button}
-        className={activeButton === button ? "active" : ""}
+        className={`mr-2.5 p-[5px] ${activeButton === button ? "border-b-2 border-b-[red]" : ""}`}
         onClick={() => handleMenuClick(button)}
       >
         {button.charAt(0).toUpperCase() + button.slice(1)}
@@ -34,7 +33,7 @@ function ThaiFood() {
   return (
     <>
       <Navbar />
-      <div className="menu-buttons">
+      <div className="mb-[15px] mt-5 flex justify-center">
         {/* Render buttons */}
         {renderButtons()}
       </div>
