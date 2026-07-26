@@ -1,128 +1,104 @@
-import React, { useState, useEffect, useCallback } from "react";
-import slide1 from "../../../assets/Food_Image/food2.jpg";
-import slide2 from "../../../assets/food1.png";
-import slide3 from "../../../assets/food3.png";
-import slide4 from "../../../assets/food4.png";
-import slide5 from "../../../assets/award01.png";
-import slide6 from "../../../assets/award02.png";
-import sports1 from "../../../assets/award03.png";
-import sports2 from "../../../assets/biryani5.png";
-import sports3 from "../../../assets/award05.png";
-import sports4 from "../../../assets/chef.png";
-import sports5 from "../../../assets/gallery02.png";
-import sports6 from "../../../assets/food1.png";
-import sports7 from "../../../assets/biryani3.png";
-import sports8 from "../../../assets/biryani2.png";
-import poll1 from "../../../assets/biryani.png";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const HeroSlider = () => {
-  // Define image arrays for each stack
-  const stack1Images = [slide1, slide2, slide3, slide4, slide5, slide6];
-  const stack2Images = [slide2, slide3, slide4, slide1];
-  const stack3Images = [
-    sports1,
-    sports2,
-    sports3,
-    sports4,
-    sports5,
-    sports6,
-    sports7,
-    sports8,
-    poll1,
-  ];
+import cashback from "../../../assets/Food_Image/Cashback.webp";
+import gift from "../../../assets/Food_Image/special_day_Gift.jpg";
+import sevenDay from "../../../assets/Banner/7_Day_order_in_a_row_Bonus.webp";
+import biryani from "../../../assets/biryani.png";
+import biryani2 from "../../../assets/biryani2.png";
+import biryani5 from "../../../assets/biryani5.png";
+import food1 from "../../../assets/food1.png";
+import food3 from "../../../assets/food3.png";
+import food4 from "../../../assets/food4.png";
+import food2 from "../../../assets/Food_Image/food2.jpg";
+import food3jpg from "../../../assets/Food_Image/food3.jpg";
+import japanese from "../../../container/Header/images/Japanese.png";
 
-  // State to track the current image index for each stack
-  const [currentStack1Index, setCurrentStack1Index] = useState(0);
-  const [currentStack2Index, setCurrentStack2Index] = useState(0);
-  const [currentStack3Index, setCurrentStack3Index] = useState(0);
+// Three tiles, each one a doorway to the perk it advertises. The images rotate
+// on their own clock so the cluster is never in step with itself — the older
+// polaroid stack did the same, this keeps the movement and drops the frames.
+const TILES = [
+  {
+    label: "200% Cashback",
+    caption: "Euro points on every order",
+    to: "/Cashback",
+    interval: 5000,
+    images: [cashback, food2, biryani2],
+  },
+  {
+    label: "Special Day Gift",
+    caption: "Birthdays & anniversaries",
+    to: "/Gift",
+    interval: 4000,
+    images: [gift, food1, food4, japanese],
+  },
+  {
+    label: "7 Days Bonus",
+    caption: "A week in a row pays back",
+    to: "/SevenOrder",
+    interval: 3000,
+    images: [sevenDay, biryani5, food3, food3jpg, biryani],
+  },
+];
 
-  // Function to change the image for each stack
-  const changeStack1Image = useCallback(() => {
-    setCurrentStack1Index((prevIndex) => (prevIndex + 1) % stack1Images.length);
-  }, [stack1Images.length]);
+// The preloader waits on the first frame of each tile — an empty cluster is
+// exactly what the curtain is there to hide.
+export const featureHeroAssets = TILES.map((tile) => tile.images[0]);
 
-  const changeStack2Image = useCallback(() => {
-    setCurrentStack2Index((prevIndex) => (prevIndex + 1) % stack2Images.length);
-  }, [stack2Images.length]);
+// `offset` staggers the tile within the cluster and lives on the wrapper: the
+// hover lift on the <Link> is a transform too, and the two would overwrite
+// each other on a single element.
+const ShowcaseTile = ({ tile, offset }) => {
+  const [index, setIndex] = useState(0);
 
-  const changeStack3Image = useCallback(() => {
-    setCurrentStack3Index((prevIndex) => (prevIndex + 1) % stack3Images.length);
-  }, [stack3Images.length]);
-
-  // useEffect to change the image for each stack at different intervals
   useEffect(() => {
-    const interval1 = setInterval(changeStack1Image, 5000);
-    const interval2 = setInterval(changeStack2Image, 4000);
-    const interval3 = setInterval(changeStack3Image, 3000);
-
-    // Clear intervals on component unmount
-    return () => {
-      clearInterval(interval1);
-      clearInterval(interval2);
-      clearInterval(interval3);
-    };
-  }, [changeStack1Image, changeStack2Image, changeStack3Image]);
-
-  // Each polaroid is sized from the viewport so the three-card cluster always
-  // fits its half of the hero, instead of being pulled back with negative margins.
-  const card =
-    // Stacked layout below `md` gives the cluster the full width; from `md` up
-    // it shares the hero with the copy, so each card takes half as much.
-    "relative aspect-[3/4] w-[28vw] max-w-[260px] shrink-0 overflow-hidden shadow-[2px_3px_6px_1px_rgba(0,0,0,0.2),inset_1px_4px_10px_10px_rgba(0,0,0,0.19)] md:w-[13vw] lg:max-w-[300px]";
-  const frame =
-    "relative h-full w-full cursor-pointer bg-white p-[5%] before:absolute before:left-0 before:top-0 before:z-[-1] before:h-full before:w-full before:origin-center before:border-4 before:border-solid before:border-current before:bg-white before:content-[''] after:absolute after:left-0 after:top-0 after:z-[-1] after:h-full after:w-full after:origin-center after:border-4 after:border-solid after:border-current after:bg-white after:content-['']";
-  const photo =
-    "relative h-full w-full bg-[#eee] transition-opacity duration-1000 ease-in-out";
+    const timer = setInterval(
+      () => setIndex((prev) => (prev + 1) % tile.images.length),
+      tile.interval
+    );
+    return () => clearInterval(timer);
+  }, [tile.images.length, tile.interval]);
 
   return (
-    <div className="flex h-full w-full items-center justify-center gap-2 sm:gap-4">
-      {/* Stack 1 */}
-      <div className={`${card} -top-[6%] [transform:rotate(352deg)]`}>
-        <div className={frame}>
-          <Link to="/Cashback">
-            <div className={photo}>
-              <img
-                src={stack1Images[currentStack1Index]}
-                alt=""
-                className="h-full w-full object-cover opacity-100 hover:opacity-70"
-              />
-            </div>
-          </Link>
-        </div>
-      </div>
+    <div className={`w-1/3 ${offset}`}>
+      <Link
+        to={tile.to}
+        className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-[0_28px_55px_-22px_rgba(0,0,0,0.95)] transition-all duration-500 ease-out hover:-translate-y-2 hover:border-golden/60"
+      >
+        {/* Keyed so React swaps the node on every tick and the fade replays. */}
+        <img
+          key={tile.images[index]}
+          src={tile.images[index]}
+          alt={tile.label}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-safe:animate-fade-in"
+        />
 
-      {/* Stack 2 */}
-      <div className={`${card} mt-8 [transform:rotate(1deg)]`}>
-        <div className={frame}>
-          <Link to="/Gift">
-            <div className={photo}>
-              <img
-                src={stack2Images[currentStack2Index]}
-                alt=""
-                className="h-full w-full object-cover opacity-100 hover:opacity-70"
-              />
-            </div>
-          </Link>
-        </div>
-      </div>
+        {/* Keeps the caption legible over whatever photo is showing. */}
+        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-      {/* Stack 3 */}
-      <div className={`${card} [transform:rotate(11deg)]`}>
-        <div className={frame}>
-          <Link to="/SevenOrder">
-            <div className={photo}>
-              <img
-                src={stack3Images[currentStack3Index]}
-                alt=""
-                className="h-full w-full object-cover opacity-100 hover:opacity-70"
-              />
-            </div>
-          </Link>
-        </div>
-      </div>
+        <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+          <span className="block font-cormorant text-[17px] font-bold capitalize leading-tight tracking-[0.04em] text-golden sm:text-[22px]">
+            {tile.label}
+          </span>
+          <span className="mt-1 hidden text-[11px] leading-snug text-graymuted sm:block">
+            {tile.caption}
+          </span>
+        </span>
+
+        <span className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-transparent via-golden to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100" />
+      </Link>
     </div>
   );
 };
 
-export default HeroSlider;
+const HeroShowcase = () => (
+  // Sizes come off the container, not the viewport, so the cluster keeps its
+  // proportions whether it owns the full width or half of the hero.
+  <div className="flex w-full max-w-[560px] items-center justify-center gap-3 sm:gap-4">
+    <ShowcaseTile tile={TILES[0]} offset="translate-y-6" />
+    <ShowcaseTile tile={TILES[1]} offset="-translate-y-4" />
+    <ShowcaseTile tile={TILES[2]} offset="translate-y-6" />
+  </div>
+);
+
+export default HeroShowcase;

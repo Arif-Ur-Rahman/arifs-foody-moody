@@ -1,104 +1,107 @@
 import React from "react";
-import { FaCity } from "react-icons/fa";
+import { BsCashCoin } from "react-icons/bs";
+import { FaBirthdayCake } from "react-icons/fa";
 import { IoFastFoodOutline } from "react-icons/io5";
-import { SiSongoda } from "react-icons/si";
-import { MdCampaign } from "react-icons/md";
-import { CiDiscount1 } from "react-icons/ci";
+import { MdOutlineRepeat } from "react-icons/md";
+import { TbToolsKitchen2 } from "react-icons/tb";
+import { LuCalendarHeart } from "react-icons/lu";
 
-import FlipCard from "./FlipCard";
+import PerkCard from "./PerkCard";
+import { SubHeading, Reveal } from "../../components";
 import video1 from "../../assets/video/Dream Diver.mp4";
 import video2 from "../../assets/video/food1.mp4";
-const FeatureCard = () => {
-  const videos = [
-    {
-      OutSideTitle: "200% Cashback",
-      OutSidePrice: "Feature 1",
-      Video: video2,
-      insideTitle: "For Subscribed Clients",
-      insideDescription:
-        "We are offering 200% Cashback! 200% Euro Points on your every payment!",
 
-      insideLink: "/Cashback",
-      variant: "city",
-      icon: <FaCity className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
-    },
-    {
-      OutSideTitle: "Special Day Gift",
-      OutSidePrice: "Feature 2",
-      Video: video2,
-      insideTitle: "Special Day Gift",
-      insideDescription:
-        "On your special day like Birthday or Anniversary, We provide a Gift",
-      insideLink: "/Gift",
-      variant: "ski",
-      icon: <IoFastFoodOutline className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
-    },
-    {
-      OutSideTitle: "Deal Of The Day",
-      OutSidePrice: "Feature 3",
-      Video: video1,
-      insideTitle: "Deal Of The Day",
-      insideDescription:
-        "One Food for Each Day, With Surprising Offer & Many More!",
+const iconClass = "h-7 w-7";
 
-      insideLink: "/Deal",
-      variant: "beach",
-      icon: <SiSongoda className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
-    },
-    {
-      OutSideTitle: "7 Days Order Bonus",
-      OutSidePrice: "Feature 4",
-      Video: video2,
-      insideTitle: "7 Days Order Bonus",
-      insideDescription:
-        "If someone Orders 7 days in a row, We will provide Bonus!",
-      insideLink: "/SevenOrder",
-      variant: "camping",
-      icon: <MdCampaign className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
-    },
-    {
-      OutSideTitle: "City break",
-      OutSidePrice: "$29",
-      Video: video1,
-      insideTitle: "For urban lovers",
-      insideDescription:
-        "As cities never sleep, there are always something going on, no matter what time!",
-      insideLink: "/shef",
-      variant: "city",
-      icon: <FaCity className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
-    },
-    {
-      OutSideTitle: "City break",
-      OutSidePrice: "$29",
-      Video: video1,
-      insideTitle: "For urban lovers",
-      insideDescription:
-        "As cities never sleep, there are always something going on, no matter what time!",
+// Every card points at a page that exists, and says what that page actually
+// offers — the two placeholder "City break / $29" tiles that used to sit at the
+// end of this grid are now the subscription and private-chef services.
+const PERKS = [
+  {
+    index: "01",
+    title: "200% Cashback",
+    highlight: "For subscribed clients",
+    description:
+      "Every full payment earns 200% back as Euro points. Spend them on a later order — up to half the bill — and they stay valid for six months.",
+    to: "/Cashback",
+    video: video2,
+    icon: <BsCashCoin className={iconClass} />,
+  },
+  {
+    index: "02",
+    title: "Special Day Gift",
+    highlight: "Birthday & anniversary",
+    description:
+      "Tell us the date that matters. When it comes round, a gift arrives with your order — no code to remember, no claim to file.",
+    to: "/Gift",
+    video: video2,
+    icon: <FaBirthdayCake className={iconClass} />,
+  },
+  {
+    index: "03",
+    title: "Deal Of The Day",
+    highlight: "New every morning",
+    description:
+      "One dish picked each day and priced to move, pulled from a different kitchen every time. Today's is waiting on the deal page.",
+    to: "/Deal",
+    video: video1,
+    icon: <IoFastFoodOutline className={iconClass} />,
+  },
+  {
+    index: "04",
+    title: "7 Days Order Bonus",
+    highlight: "A week in a row",
+    description:
+      "Order seven days running and the eighth brings a bonus on the house. The streak counts automatically from your first order.",
+    to: "/SevenOrder",
+    video: video2,
+    icon: <MdOutlineRepeat className={iconClass} />,
+  },
+  {
+    index: "05",
+    title: "Meal Subscription",
+    highlight: "Weekly or monthly",
+    description:
+      "A standing plan across all six kitchens, delivered on your schedule. Subscribers are the ones the cashback rate is written for.",
+    to: "/Subscription",
+    video: video1,
+    icon: <LuCalendarHeart className={iconClass} />,
+  },
+  {
+    index: "06",
+    title: "Chef At Your Table",
+    highlight: "Book by the evening",
+    description:
+      "Hire one of our chefs to cook in your own kitchen — service, equipment and the shopping handled, you just sit down to eat.",
+    to: "/shef",
+    video: video1,
+    icon: <TbToolsKitchen2 className={iconClass} />,
+  },
+];
 
-      insideLink: "/Subscription",
-      variant: "ski",
-      icon: <CiDiscount1 className="h-[3.25rem] w-[3.25rem] -mt-2 fill-[#fafbfa] text-[3vw]" />,
-    },
-  ];
-  return (
-    <main className="flex h-auto w-full flex-col justify-center bg-black p-4 lg:h-screen">
-      <section className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 p-4 sm:grid-cols-2 lg:grid-cols-3">
-        {videos.map((video) => (
-          <FlipCard
-            key={video.insideLink + video.OutSideTitle}
-            OutSideTitle={video.OutSideTitle}
-            OutSidePrice={video.OutSidePrice}
-            video={video.Video}
-            insideTitle={video.insideTitle}
-            insideDescription={video.insideDescription}
-            insidelink={video.insideLink}
-            variant={video.variant}
-            icon={video.icon}
-          />
+const FeatureCard = () => (
+  <main className="bg-richblack">
+    <section className="section__padding mx-auto w-full max-w-[1400px]">
+      <Reveal variant="blur" className="mx-auto mb-14 max-w-[720px] text-center">
+        <SubHeading title="Six reasons to come back" />
+        <h2 className="headtext__cormorant">What You Get</h2>
+        <p className="p__opensans mt-6 normal-case text-graymuted">
+          Perks that stack: order, earn, and spend it back on the next table.
+        </p>
+      </Reveal>
+
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {PERKS.map((perk, i) => (
+          // Reveal plays the entrance; the hover lift lives on the card inside
+          // it, because a filled entrance transform on the same element would
+          // override the hover.
+          <Reveal key={perk.to} variant="up" delay={i * 90}>
+            <PerkCard {...perk} />
+          </Reveal>
         ))}
-      </section>
-    </main>
-  );
-};
+      </div>
+    </section>
+  </main>
+);
 
 export default FeatureCard;
