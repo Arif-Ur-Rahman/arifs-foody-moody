@@ -1,93 +1,51 @@
 import React from "react";
-import Img1 from "../../assets/ChefServices/Waiter.png";
-import Img2 from "../../assets/ChefServices/Intruments.png";
-import Img3 from "../../assets/ChefServices/Shoping.png";
-import Img4 from "../../assets/ChefServices/Ad-ons.png";
-// import StarRatings from "react-star-ratings";
-const ServicesData = [
-  {
-    id: 1,
-    img: Img1,
-    name: "Waiter For Serving",
-    description:
-      "You can take our waiter with our Expert Chef, for Serving food professionally.",
-  },
-  {
-    id: 2,
-    img: Img2,
-    name: "Cooking Staff",
-    description:
-      "We provide cooking staff & instruments with our Chef for carring with them at your home.",
-  },
-  {
-    id: 3,
-    img: Img3,
-    name: "Shopping Food Items",
-    description:
-      "We will provide cooking items at a very chip cost. Chef will Carry them at your home.",
-  },
+import { SubHeading, Reveal } from "../../components";
 
-  {
-    id: 4,
-    img: Img4,
-    name: "Add-on Items",
-    description:
-      "Add Some of our Ad-ons with your foods, with a very low cost!",
-  },
-  
-];
+// Shared with the navbar's chef megamenu, so the panel can only ever preview
+// services this section actually renders.
+import { SERVICES } from "../../constants/chef";
+
 const Services = () => {
   return (
     <>
       <span id="services"></span>
-      <div className="py-10">
-        <div className="">
-          <div className="text-center mb-20 w-full mx-auto">
-            <p className="text-3xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary ">
-              Our Services
-            </p>
-            <h1 className="mt-4 mb-4 text-3xl font-bold">Services</h1>
-            <p className="text-xl text-gray-400">
-              You can take our Chef At your Home including our following services:
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-5 place-items-center mb-24 px-4 sm:px-6">
-            {ServicesData.map((service) => (
-              <div
-                data-aos="zoom-in"
-                data-aos-duration="300"
-                className="rounded-2xl bg-white dark:bg-gray-800 hover:bg-primary dark:hover:bg-primary hover:text-white relative shadow-xl duration-high group max-w-[300px]"
-              >
+      <div className="section__padding w-full bg-richblack py-10">
+        <Reveal variant="blur" className="mx-auto mb-20 w-full text-center [&_img]:mx-auto">
+          <SubHeading title="what comes with your chef" />
+          <h1 className="headtext__cormorant">Our Services</h1>
+          <p className="p__opensans mx-auto mt-4 max-w-[640px] text-graymuted">
+            You can take our Chef at your home, including the following
+            services:
+          </p>
+        </Reveal>
+
+        <div className="mb-24 grid grid-cols-1 place-items-center gap-12 px-4 sm:grid-cols-2 sm:px-6 md:gap-5 lg:grid-cols-4">
+          {SERVICES.map((service, index) => (
+            <Reveal
+              key={service.id}
+              variant="up"
+              delay={index * 120}
+              className="w-full max-w-[300px]"
+            >
+              <div className="group relative h-full rounded-2xl border border-golden/20 bg-[#141414] shadow-[0_18px_45px_-25px_rgba(0,0,0,0.9)] transition-all duration-300 ease-out hover:-translate-y-2 hover:border-golden hover:shadow-[0_25px_55px_-25px_rgba(220,202,135,0.45)]">
                 <div className="h-[100px]">
                   <img
                     src={service.img}
-                    alt=""
-                    className="w-full max-w-[250px] h-[220px] object-contain block mx-auto transform -translate-y-14
-                  group-hover:scale-105 group-hover:rotate-6 duration-300"
+                    alt={service.name}
+                    className="mx-auto block h-[220px] w-full max-w-[250px] -translate-y-14 object-contain transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-4 text-center">
-                  <div className="w-full ">
-                    {/* <StarRatings
-                      rating={4}
-                      starRatedColor="yellow"
-                      isSelectable={false}
-                      starHoverColor="yellow"
-                      // starSelectingHoverColor
-                      starDimension="20px"
-                      changeRating={() => {}}
-                      numberOfStars={5}
-                      name="rating"
-                    /> */}
-                  </div>
-                  <h1 className="text-2xl font-bold mt-16">{service.name}</h1>
-                  <p className="text-gray-500 group-hover:text-white duration-high text-sm line-clamp-2">
+                  <h1 className="mt-16 font-cormorant text-2xl font-bold capitalize tracking-[0.04em] text-golden transition-colors duration-300 group-hover:text-white">
+                    {service.name}
+                  </h1>
+                  <p className="p__opensans mt-2 text-sm normal-case text-graymuted transition-colors duration-300 group-hover:text-crimson">
                     {service.description}
                   </p>
                 </div>
               </div>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </>

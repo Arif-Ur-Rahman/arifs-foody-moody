@@ -1,41 +1,104 @@
 import React from "react";
-import Image from "../../../assets/About/about-item-menu.png";
 import { Link } from "react-router-dom";
 
-const More = () => {
-  return (
-    <section className="relative my-5 overflow-hidden rounded-tr-[20rem] bg-[linear-gradient(to_right,#FFC727_30%,transparent_30%)] max-[767px]:rounded-tr-[8rem]">
-      <img
-        src={Image}
-        className="hidden min-[1200px]:absolute min-[1200px]:ml-[94%] min-[1200px]:mt-[31%] min-[1200px]:block min-[1200px]:h-auto min-[1200px]:w-[100px]"
-        alt=""
-      />
-      <div className="grid my-[2%] px-[8%] [grid-template-columns:repeat(auto-fit,minmax(50%,50%))] max-[768px]:grid-cols-1 max-[768px]:px-[2%] max-[768px]:py-[2%]">
-        <div className="w-full max-w-full overflow-hidden max-[768px]:mt-8">
-          <img src={Image} className="h-auto w-full animate-[spin_45s_linear_infinite] max-[768px]:mt-0 min-[769px]:max-[900px]:mt-36 min-[901px]:max-[1000px]:mt-32 min-[1001px]:max-[1300px]:mt-0" alt="" />
-        </div>
-        <div className="w-full">
-          <div className="mt-28 w-full max-[768px]:mt-[-2rem] min-[769px]:max-[900px]:mt-8 min-[1001px]:max-[1300px]:mt-8 min-[1301px]:max-[1500px]:mt-4">
-            <h1 className="text-[2rem] text-[#222020] min-[769px]:max-[1300px]:text-[2.4rem] min-[1525px]:text-[4.3rem]">
-              Tasty Food Is Challenge And Foody Moody Assures That
-            </h1>
-            <p className="mb-0 mr-0 max-[768px]:mr-8 min-[769px]:max-[1300px]:mr-4">
-              Indulge in Culinary Adventures with Foody Moody: Where Tasty Food
-              is a Triumph. Embark on a Flavorful Journey with Foody Moody:
-              Where Every Bite is a Delicious Challenge Met!
-            </p>
+import Image from "../../../assets/About/about-item-menu.png";
+import { SubHeading, Reveal } from "../../../components";
 
+// The three chapters of the story the home page's "Our History" panel opens —
+// a family table, six kitchens, and the chef who now leaves the building. No
+// invented dates: the site nowhere claims a founding year.
+const CHAPTERS = [
+  {
+    title: "It started at a family table",
+    body: "One kitchen, a handful of recipes, and a rule we still cook by: serve people the plate you would put in front of your own family.",
+  },
+  {
+    title: "Then the table got longer",
+    body: "Cooks from six countries joined it, each keeping their own kitchen and their own spice cupboard — and sharing one cart at checkout.",
+  },
+  {
+    title: "Now the kitchen travels",
+    body: "Book a chef and the whole thing packs up and comes to you: the cook, the crew, the instruments and the shopping.",
+  },
+];
 
-            <div className="mt-8 flex flex-row gap-4 max-[350px]:flex-col max-[350px]:text-center">
-              <Link to="/shef" className="rounded-[2rem] bg-[#FFC727] px-8 py-4 text-white">
-                Learn More
-              </Link>
-            </div>
-          </div>
-        </div>
+const More = () => (
+  <section className="app__bg section__padding relative w-full overflow-hidden">
+    {/* Warm light behind the plate, in place of the flat yellow wedge this
+        section used to carry. */}
+    <div className="pointer-events-none absolute left-[-15%] top-1/4 h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(220,202,135,0.12)_0%,transparent_65%)]" />
+
+    <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+      {/* The plate turns, so its bounding box outgrows its layout box — the
+          overflow clip keeps it from pushing a horizontal scrollbar. */}
+      <div className="flex justify-center overflow-hidden">
+        <img
+          src={Image}
+          alt="A spread of dishes from the Foody Moody menu"
+          className="w-[85%] max-w-[520px] object-contain drop-shadow-[0_25px_45px_rgba(0,0,0,0.6)] motion-safe:animate-spin-slow"
+        />
       </div>
-    </section>
-  );
-};
+
+      <div>
+        <Reveal variant="blur" className="text-center lg:text-left [&_img]:mx-auto lg:[&_img]:mx-0">
+          <SubHeading title="our history" />
+          <h2 className="font-cormorant text-[2rem] font-bold capitalize leading-[1.15] tracking-[0.04em] text-golden sm:text-[2.6rem] min-2000:text-[4rem]">
+            Tasty Food Is A Challenge, And We Take It Every Service
+          </h2>
+          <p className="p__opensans mt-5 max-w-[560px] normal-case text-graymuted max-lg:mx-auto">
+            Nothing here is cooked from a shortcut. Every kitchen keeps its own
+            cook, its own pans and its own way of getting a dish right.
+          </p>
+        </Reveal>
+
+        <ol className="mt-8 list-none">
+          {CHAPTERS.map((chapter, index) => (
+            <Reveal
+              as="li"
+              key={chapter.title}
+              variant="up"
+              delay={index * 120}
+              className="relative flex gap-4 pb-7 last:pb-0"
+            >
+              {/* Gold thread joining one chapter to the next; not drawn under
+                  the last, which has nothing to join to. */}
+              {index < CHAPTERS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[19px] top-11 h-[calc(100%-2.75rem)] w-px bg-gradient-to-b from-golden/45 to-transparent"
+                />
+              )}
+
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-golden/40 bg-golden/10 font-cormorant text-[17px] font-bold text-golden">
+                {index + 1}
+              </span>
+
+              <div className="min-w-0">
+                <h3 className="font-cormorant text-[21px] font-bold capitalize tracking-[0.04em] text-white">
+                  {chapter.title}
+                </h3>
+                <p className="mt-1.5 font-opensans text-sm leading-relaxed text-graymuted">
+                  {chapter.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+
+        <Reveal variant="fade" delay={200} className="mt-4 flex flex-wrap gap-4 max-lg:justify-center">
+          <Link to="/shef" className="btn__foody">
+            Meet Our Chefs
+          </Link>
+          <Link
+            to="/Feature"
+            className="nav__link self-center font-opensans text-sm font-bold uppercase tracking-[0.16em] text-golden transition-colors duration-300 hover:text-white"
+          >
+            What we offer
+          </Link>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+);
 
 export default More;

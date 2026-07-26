@@ -1,5 +1,6 @@
 import React from "react";
 import FoodMenu from "../FoodMenu/FoodMenu";
+import cuisines from "../../constants/cuisines";
 import hydarabadibiriyani from "../../assets/Food_Image/IndianFood/Hydarabadi.png";
 import Naan from "../../assets/Food_Image/IndianFood/naan.png";
 import Biriyani from "../../assets/Food_Image/IndianFood/ChickenBiriyani.png";
@@ -94,7 +95,7 @@ const products = [
 ];
 
 function IndianFood() {
-  return <FoodMenu products={products} />;
+  return <FoodMenu products={products} cuisine={cuisines.indian} />;
 }
 
 export default IndianFood;

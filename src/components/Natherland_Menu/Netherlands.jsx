@@ -1,5 +1,6 @@
 import React from "react";
 import FoodMenu from "../FoodMenu/FoodMenu";
+import cuisines from "../../constants/cuisines";
 import SweetCake from "../../assets/NetherlandsFood/Breakfast Cake.png";
 import Chicken_Roll from "../../assets/NetherlandsFood/Chicken Roll.png";
 import ChocolatePettis from "../../assets/NetherlandsFood/Chocolate Pettis.png";
@@ -94,7 +95,7 @@ const products = [
 ];
 
 function NetherlandsFood() {
-  return <FoodMenu products={products} />;
+  return <FoodMenu products={products} cuisine={cuisines.dutch} />;
 }
 
 export default NetherlandsFood;

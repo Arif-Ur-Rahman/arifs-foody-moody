@@ -1,5 +1,6 @@
 import React from "react";
 import FoodMenu from "../FoodMenu/FoodMenu";
+import cuisines from "../../constants/cuisines";
 import food1 from "../../assets/Food_Image/Food1.jpg";
 import food2 from "../../assets/Food_Image/food2.jpg";
 import food3 from "../../assets/Food_Image/food3.jpg";
@@ -90,7 +91,7 @@ const products = [
 ];
 
 function BanglaFood() {
-  return <FoodMenu products={products} />;
+  return <FoodMenu products={products} cuisine={cuisines.bangladeshi} />;
 }
 
 export default BanglaFood;
